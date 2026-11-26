@@ -17,12 +17,22 @@ interface LeadRecord {
   fields: Record<string, string | undefined>;
 }
 
+/** Visitor input goes into HTML: escape it, so a form cannot put markup in the inbox. */
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 function renderEmailHtml(record: LeadRecord): string {
   const rows = Object.entries(record.fields)
     .filter(([, value]) => Boolean(value))
     .map(
       ([key, value]) =>
-        `<tr><td style="padding:6px 12px;color:#8C929A;font-size:12px;text-transform:uppercase;">${key}</td><td style="padding:6px 12px;color:#1F2328;">${value}</td></tr>`,
+        `<tr><td style="padding:6px 12px;color:#8C929A;font-size:12px;text-transform:uppercase;">${key}</td><td style="padding:6px 12px;color:#1F2328;white-space:pre-wrap;">${escapeHtml(value ?? "")}</td></tr>`,
     )
     .join("");
 
@@ -75,13 +85,22 @@ async function sendLeadEmail(record: LeadRecord) {
   }
 
   const resend = new Resend(apiKey);
-  await resend.emails.send({
+  const { error } = await resend.emails.send({
     from,
     // Every inbox the client listed, so a lead never waits on one person being away.
     to: siteConfig.emails.map((inbox) => inbox.address),
+    // Reply goes straight to the visitor, not to the sending address.
+    replyTo: record.fields.email || undefined,
     subject: `[Cohuman website] ${LEAD_SOURCE_LABEL[record.source]}`,
     html: renderEmailHtml(record),
   });
+  // Resend reports a rejected send (bad key, unverified domain, invalid address) in the
+  // result instead of throwing. Unchecked, every form said "sent" while the lead went
+  // nowhere; thrown, the route answers 500 and the visitor is told to try again.
+  if (error) {
+    console.error(`Lead email failed (${record.source}): ${error.name} — ${error.message}`);
+    throw new Error(`Lead email was not sent: ${error.message}`);
+  }
 }
 
 export async function recordLead(
