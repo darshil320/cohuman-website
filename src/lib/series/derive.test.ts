@@ -95,7 +95,7 @@ describe("configSizeRange", () => {
 
   it("reads the real PROS single desk off the series data", () => {
     const single = bySlug("single", PROS_SERIES.configs);
-    expect(configSizeRange(single)).toBe(`1200${NB}–${NB}2000 × 600${NB}–${NB}900`);
+    expect(configSizeRange(single)).toBe(`1200${NB}–${NB}1600 × 600${NB}–${NB}900`);
   });
 });
 
@@ -163,10 +163,16 @@ describe("configParts", () => {
   });
 
   it("puts the selected length's code in the enquiry interest", () => {
+    const bench = bySlug("bench", PROS_SERIES.configs);
+    const longIndex = bench.lens.indexOf(2000);
+    const interest = enquiryInterest({ series: PROS_SERIES, config: bench, lenIndex: longIndex, depIndex: 0 });
+    expect(interest).toContain("CHSS-BN4-SB200");
+  });
+
+  it("carries no long-beam code for the cabin table (dropped 27 Nov 2026)", () => {
     const single = bySlug("single", PROS_SERIES.configs);
-    const longIndex = single.lens.indexOf(2000);
-    const interest = enquiryInterest({ series: PROS_SERIES, config: single, lenIndex: longIndex, depIndex: 0 });
-    expect(interest).toContain("CHSS-ST-SB200");
+    expect(Math.max(...single.lens)).toBeLessThanOrEqual(1600);
+    expect(JSON.stringify(PROS_SERIES.configs)).not.toContain("CHSS-ST-SB200");
   });
 });
 

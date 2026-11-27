@@ -76,7 +76,7 @@ function footerLines(generatedAt: string): string[] {
 
 /** The index file: structure and links, no inlined body content. */
 export async function buildLlmsTxt(): Promise<string> {
-  const [collections, projects, sectors, services, spaces, pieces] =
+  const [collections, projects, sectors, services, spaces, allPieces] =
     await Promise.all([
       catalog.getCollections(),
       catalog.getProjects(),
@@ -85,6 +85,8 @@ export async function buildLlmsTxt(): Promise<string> {
       catalog.getSpaces(),
       catalog.getPieces(),
     ]);
+  // Products still waiting for photographs are not described to a model as if finished.
+  const pieces = allPieces.filter((piece) => !piece.imagePending);
 
   const lines = [
     ...identityLines(),
@@ -151,7 +153,8 @@ export async function buildLlmsTxt(): Promise<string> {
     `- [Services](${url("/services")}): space planning, fit-out, installation, aftercare.`,
     `- [Projects](${url("/projects")}): photographed installs.`,
     `- [B2B and bulk orders](${url("/b2b")}): multi-site and volume enquiries.`,
-    `- [About](${url("/about")}): history and manufacturing.`,
+    `- [About](${url("/about")}): the founders and the factory.`,
+    `- [Designers](${url("/designers")}): the designers Cohuman works with, each with the collection they designed.`,
     `- [Contact and showroom](${url("/contact")}): quote form, showroom booking, FAQ.`,
     "",
     ...footerLines(new Date().toISOString().slice(0, 10)),
@@ -271,7 +274,7 @@ function seriesSection(series: (typeof ALL_SERIES)[number]): string[] {
 
 /** The full file: the same site with its body content inlined. */
 export async function buildLlmsFullTxt(): Promise<string> {
-  const [collections, projects, sectors, services, spaces, pieces] =
+  const [collections, projects, sectors, services, spaces, allPieces] =
     await Promise.all([
       catalog.getCollections(),
       catalog.getProjects(),
@@ -280,6 +283,8 @@ export async function buildLlmsFullTxt(): Promise<string> {
       catalog.getSpaces(),
       catalog.getPieces(),
     ]);
+  // Products still waiting for photographs are not described to a model as if finished.
+  const pieces = allPieces.filter((piece) => !piece.imagePending);
 
   const lines = [
     ...identityLines(),

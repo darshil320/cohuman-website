@@ -13,6 +13,7 @@ import { RegistrationCross } from "@/components/ui/registration-cross";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { SpecRows } from "@/components/ui/spec-rows";
 import { catalog } from "@/lib/catalog";
+import { FACTORY_MACHINES } from "@/lib/factory-machines";
 import { sitePhotos } from "@/lib/photos";
 import { publicFileExists } from "@/lib/public-assets";
 import { SHARE_IMAGE } from "@/lib/seo/share-image";
@@ -116,6 +117,7 @@ export default async function AboutPage() {
   // Rendered from whatever photography is actually in `public/` — drop the files in and
   // the section appears, with no code change and no broken image while we wait.
   const suratPhotos = siteConfig.suratPhotos.filter((photo) => publicFileExists(photo.src));
+  const machines = FACTORY_MACHINES.filter((machine) => publicFileExists(machine.src));
 
   // Sections are numbered as they render, so the founders section — which appears only
   // once founders.json has entries — never leaves a gap in the count.
@@ -182,7 +184,11 @@ export default async function AboutPage() {
         </StaggerContainer>
       </section>
 
-      {/* Factory — the catalogue's "Made in our own factory." as photographs. */}
+      {/*
+        Factory. Machines on white with their names once their pictures are in
+        public/factory/machines/ (the factory is not ready for a photoshoot yet); until then
+        the catalogue's six floor photographs.
+      */}
       <section className="border-y border-co-ink bg-co-bg-alt">
         <div className="co-shell co-section">
           <SectionHeading
@@ -190,25 +196,51 @@ export default async function AboutPage() {
             title="Made in our own factory."
             blurb="A full-fledged factory in Surat: cutting, edge banding, boring, drilling and assembly under one roof."
           />
-          <StaggerContainer className="co-rail md:grid md:grid-cols-3 md:gap-6">
-            {FACTORY.map((photo) => (
-              <StaggerItem key={photo.src}>
-                <figure>
-                  <ClipReveal className="aspect-[3/4] border border-co-border bg-co-bg">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(min-width: 768px) 31vw, 80vw"
-                      quality={90}
-                      className="object-cover"
-                    />
-                  </ClipReveal>
-                  <figcaption className="co-data mt-3 text-co-ink">{photo.caption}</figcaption>
-                </figure>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+          {machines.length ? (
+            <StaggerContainer className="co-rail md:grid md:grid-cols-3 md:gap-6">
+              {machines.map((machine) => (
+                <StaggerItem key={machine.slug}>
+                  <figure>
+                    {/* No ClipReveal: a clip-path would box the cut-out's white (CLAUDE.md, cut-outs). */}
+                    <div className="relative aspect-[4/3] border border-co-border bg-co-bg-alt">
+                      <Image
+                        src={machine.src}
+                        alt={machine.alt}
+                        fill
+                        sizes="(min-width: 768px) 31vw, 80vw"
+                        quality={90}
+                        className="co-cutout object-contain p-[6%]"
+                      />
+                    </div>
+                    <figcaption className="mt-3">
+                      <span className="co-data block text-co-ink">{machine.name}</span>
+                      <span className="mt-1 block text-[15px] leading-[1.5] text-co-ink-soft">{machine.does}</span>
+                    </figcaption>
+                  </figure>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          ) : (
+            <StaggerContainer className="co-rail md:grid md:grid-cols-3 md:gap-6">
+              {FACTORY.map((photo) => (
+                <StaggerItem key={photo.src}>
+                  <figure>
+                    <ClipReveal className="aspect-[3/4] border border-co-border bg-co-bg">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(min-width: 768px) 31vw, 80vw"
+                        quality={90}
+                        className="object-cover"
+                      />
+                    </ClipReveal>
+                    <figcaption className="co-data mt-3 text-co-ink">{photo.caption}</figcaption>
+                  </figure>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          )}
         </div>
       </section>
 

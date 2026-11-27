@@ -17,8 +17,11 @@ export interface CollectionItem {
   href: string;
   image: string;
   imageAlt: string;
-  /** `cutout`: a render on white, multiplied onto the frame. `scene`: a room, cropped. */
-  imageKind: "cutout" | "scene";
+  /**
+   * `cutout`: a render on white, multiplied onto the frame. `scene`: a room, cropped.
+   * `pending`: no photograph yet — the card shows a labelled empty frame.
+   */
+  imageKind: "cutout" | "scene" | "pending";
   /**
    * The second picture a boxed card wipes to on hover: the other half of the story. A
    * piece shown as a cut-out reveals itself in its room; a system shown in a room reveals
@@ -53,6 +56,10 @@ function pieceItem(piece: Piece): CollectionItem {
       : piece.type;
   const base = { slug: piece.slug, title: piece.name, line, href: `/products/${piece.slug}` };
 
+  if (piece.imagePending) {
+    return { ...base, line: piece.type, image: "", imageAlt: `${piece.name}, photograph to come`, imageKind: "pending" };
+  }
+
   // Studio shots on a grey backdrop (`photos`, the phone booth) cannot multiply like a
   // cut-out on white, so such a piece is carded by its room shot.
   if (piece.scene && (piece.photos?.length || piece.views.length === 0)) {
@@ -74,7 +81,10 @@ function pieceItem(piece: Piece): CollectionItem {
     imageAlt: card.alt,
     imageKind: "cutout",
     // The room shot where there is one; Type A is drawings only, so its second drawing.
-    hoverImage: piece.scene
+    // Never where the two pictures show different products (`noCardHover`).
+    hoverImage: piece.noCardHover
+      ? undefined
+      : piece.scene
       ? { src: piece.scene.src, alt: piece.scene.alt, kind: "scene" }
       : piece.views[1]
         ? { src: piece.views[1].src, alt: piece.views[1].alt, kind: "cutout" }

@@ -1,8 +1,9 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { buildCollectionMenu } from "./collection-menu";
 import { LocalCatalogRepository } from "./local-repository";
-import { pieceImages, pieceSchema, piecesSchema, pieceSizeLabel } from "./piece-schema";
+import { pieceImages, pieceLeadImage, pieceSchema, piecesSchema, pieceSizeLabel } from "./piece-schema";
 
 const repo = new LocalCatalogRepository();
 
@@ -93,6 +94,53 @@ describe("src/data/pieces.json", () => {
     for (const piece of pieces) {
       const copy = `${piece.tagline} ${piece.about}`;
       expect(copy, piece.slug).not.toMatch(/\bsince\b|years|Furniture Concepts/i);
+    }
+  });
+});
+
+describe("seating lineup (meeting of 27 Nov 2026)", () => {
+  it("lists Ergohuman, Novo/Ovo, Vertic, Zeta and Alex, and no Spectrum", async () => {
+    const pieces = await repo.getPieces();
+    expect(pieces.filter((p) => p.group === "seating").map((p) => p.name)).toEqual([
+      "Ergohuman",
+      "Novo/Ovo",
+      "Vertic",
+      "Zeta",
+      "Alex",
+    ]);
+    expect(pieces.some((p) => /spectrum/i.test(p.name))).toBe(false);
+  });
+
+  it("marks the chairs without photographs as pending and gives them no invented specification", async () => {
+    const pieces = await repo.getPieces();
+    for (const slug of ["novo-ovo", "vertic", "zeta", "alex"]) {
+      const piece = pieces.find((p) => p.slug === slug)!;
+      expect(piece.imagePending, slug).toBe(true);
+      expect(piece.views, slug).toEqual([]);
+      expect(pieceLeadImage(piece), slug).toBeNull();
+      expect(piece.size, slug).toBeUndefined();
+      expect(piece.availableAs, slug).toBeUndefined();
+    }
+  });
+
+  it("refuses a piece with no picture that is not marked pending", () => {
+    const bare = { slug: "x", name: "X", type: "Chair", group: "seating", tagline: "t", about: "a", views: [] };
+    expect(piecesSchema.safeParse([bare]).success).toBe(false);
+    expect(piecesSchema.safeParse([{ ...bare, imagePending: true }]).success).toBe(true);
+  });
+});
+
+describe("card hover pictures (meeting of 27 Nov 2026)", () => {
+  it("swaps a white-background card to its room shot only where both show the same product", async () => {
+    const pieces = await repo.getPieces();
+    const groups = buildCollectionMenu({ collections: [], pieces, series: [] });
+    const items = groups.find((g) => g.id === "designer-collab")!.items;
+
+    // Reviewed by eye on 27 Nov 2026: seven pairs match; DUET's renders are the three seater,
+    // its room shot the two seater, so it has no hover until a matching render arrives.
+    expect(items.find((i) => i.slug === "duet")?.hoverImage).toBeUndefined();
+    for (const slug of ["arq", "loop", "axen", "mellow", "modo", "orca", "ren"]) {
+      expect(items.find((i) => i.slug === slug)?.hoverImage?.kind, slug).toBe("scene");
     }
   });
 });

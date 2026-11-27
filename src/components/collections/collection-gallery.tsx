@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ProductSpecLayout } from "@/components/product/product-spec-layout";
 import { STANDARD_HEIGHT_MM, TOP_FINISH_LINE, WORKSPACE_WARRANTY, standardRows } from "@/components/product/spec-fields";
 import { SYSTEMS } from "@/lib/configurator/systems";
+import { systemSummary } from "@/lib/configurator/system-summary";
 import type { ProductImage } from "@/components/product/product-viewer";
 import { Button } from "@/components/ui/button";
 import { ClipReveal } from "@/components/ui/clip-reveal";
@@ -28,7 +29,10 @@ import type { PhotographedCollection } from "@/lib/catalog";
  */
 export function CollectionGallery({ collection }: { collection: PhotographedCollection }) {
   const finishes = collection.legFinishes;
-  const frameShades = SYSTEMS.find((system) => system.href === `/collections/${collection.slug}`)?.frameShades ?? [];
+  const system = SYSTEMS.find((entry) => entry.href === `/collections/${collection.slug}`);
+  const frameShades = system?.frameShades ?? [];
+  // The ranges the configurator offers on this system's tables (meeting of 27 Nov 2026).
+  const summary = system ? systemSummary(system.slug) : null;
   // Every photograph is in the viewer, in the order supplied: the hero, the scenes, the
   // cut-outs. The caption names what is shown, never a size.
   const images: ProductImage[] = collection.photos.map((photo) => ({
@@ -45,14 +49,17 @@ export function CollectionGallery({ collection }: { collection: PhotographedColl
         title={collection.wordmark}
         lead={collection.lead}
         images={images}
-        // The Stretch S fields; the supplier has sent photographs, not a specification, so
-        // the sizes read "Not available" until it arrives (see spec-fields.tsx).
-        // What catalogue v31 states for the system (frame shades p. 70, tops p. 68,
-        // warranty p. 68); sizes stay "Not available" until the specification arrives.
+        // The Stretch S fields (see spec-fields.tsx). What catalogue v31 states for the
+        // system (frame shades p. 70, tops p. 68, warranty p. 68), plus the table types and
+        // size ranges the configurator offers on it. Colours stay "Not available" until the
+        // client supplies them.
         rows={standardRows(
           {
             Type: collection.kicker,
-            Configurations: collection.pieces.join(", "),
+            Configurations: summary?.configurations ?? collection.pieces.join(", "),
+            Width: summary?.width,
+            Depth: summary?.depth,
+            Seats: summary?.seats,
             Height: `${STANDARD_HEIGHT_MM}\u00A0mm, standard`,
             Finish: TOP_FINISH_LINE,
             "Frame finish": frameShades.length ? frameShades.map((shade) => shade.name).join(", ") : undefined,

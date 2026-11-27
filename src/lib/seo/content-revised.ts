@@ -17,11 +17,11 @@
  */
 export const CONTENT_REVISED = {
   /** Page copy, navigation and static routes. */
-  site: new Date("2026-09-09"),
+  site: new Date("2026-11-27"),
   /** `src/data/products.json`. */
   products: new Date("2026-09-09"),
   /** `src/data/collections.json` and the series definitions behind them. */
-  collections: new Date("2026-09-09"),
+  collections: new Date("2026-11-27"),
   /** `src/data/sectors.json`. */
   sectors: new Date("2026-09-09"),
 } as const;

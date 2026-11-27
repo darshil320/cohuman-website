@@ -163,6 +163,54 @@ drifting.
   Makwana") in `collection-menu.ts`. Ergohuman: no "Plus"; versions are viewer pictures
   and a Configurations row; colours black and grey.
 
+## Meeting of 27 Nov 2026 — what changed (see `docs/feedback-plan-2026-11-27.md`, `docs/seo-audit-2026-11-27.md`)
+
+- **/configure is five steps**: System → Top & finish (core, edge, finish — **no corner details**)
+  → Screen & panel (checkboxes: screen partition with its type and fabric, modesty panel) →
+  Accessories → Table & size. **Electrical (VOLT & BOLT) and cable management are not in the
+  configurator**; they are settled when the customer engages (`power.ts` is gone; the product
+  pages stay).
+- **Sizes are free ranges**, not fixed lengths: any whole mm between min and max
+  (`src/lib/configurator/range.ts`, `RangeField`), height 750. **One range per table type, the
+  same on every system** (`table-types.ts`), Square and Loop legs included — they now offer the
+  full list. Ranges are the narrower of what Stretch S and V both print; `table-types.test.ts`
+  guards that. Stretch E and R offer meeting and cabin tables only.
+- **Table types are seater-named**: Single, Two, Four, Six seater, Meeting / conference, Round,
+  Cabin. "Sharing / non-sharing" is out of the UI (kept in series data), set aside until it can
+  be illustrated. The series PDPs (Stretch S / V pages) still use their own configuration names
+  and fixed size selectors.
+- **Cabin table long-beam code dropped** (`CHSS-ST-SB200`, inferred): the PROS cabin table now
+  stops at 1600 mm. Wire box is "a round metal cable tray hidden under the centre of the top".
+- Photographed ranges (Stretch F, Apex, Element, E, R) fill Configurations / Width / Depth /
+  Seats from `systemSummary` (`system-summary.ts`); Colours stays "Not available".
+- **Designers**: `src/data/designers.json` → `catalog.getDesigners()`; Parth Makwana is
+  **"Strategic design partner"** (ONEISTOONE design, from catalogue p. 5). A compact card sits
+  under the Designer collab heading on /collections; **`/designers`** is under **Team** in the
+  main menu (Team → Founders, Designers; the phone menu lists them flat). Adding a designer =
+  one JSON entry + their pieces' `designer` field. His photo is not on file: the card shows a
+  labelled empty frame until `public/designers/<slug>.jpg` and a `photo` entry are added. The
+  bio paragraph uses only catalogue facts and awaits his approval.
+- **Seating**: Spectrum mbm is gone (it was never a single chair). Novo/Ovo, Vertic, Zeta and
+  Alex are in `pieces.json` with `imagePending: true` — labelled empty frame, `noindex`, no
+  sitemap/llms entry — until photographs and details arrive (CoHuman Drive folder, newest
+  catalogue). Spellings unconfirmed ("Novo/Ovo" one chair or two; the catalogue says "Zita").
+- **Card hover** must show the same product as the white view. DUET's renders are the three
+  seater, its room shot the two seater, so it has `noCardHover: true` until a matching render
+  exists; the other seven designer pieces were checked by eye and match.
+- **/about factory**: machines on white with their names (`src/lib/factory-machines.ts`,
+  files in `public/factory/machines/`) replace the six floor photographs as soon as any machine
+  picture exists (the factory is not photoshoot-ready for at least a month).
+- Accessory photos had the supplier's logo ("acurvy") retouched out (7 files in
+  `public/pieces/{pop-up-box,cable-cubby,floor-box}`); the floor-box sticker edge is slightly soft.
+- **Google profiles**: the showroom profile stays Furniture Concepts (an authorised
+  representative); Cohuman takes over the **factory's** profile. Cohuman is a factory-only brand
+  selling through authorised dealers (Furniture Concepts, Office Ideas). The site does not name
+  them (no-heritage / no-brand-claims rules) until the client says so; `mapEmbedUrl` stays empty
+  until the factory profile is Cohuman's. Showroom number is to be Tushar's; opening hours to add.
+- Still open: Stretch F top colours (Jigar), storage section (Jigar), height-adjustable table
+  (not in the catalogue), founders' LinkedIn, colour naming (Devan), a fourth edge detail
+  (catalogue prints three), Square / Loop leg photographs.
+
 ## Stack
 
 - Next.js (App Router) + TypeScript, React 19
@@ -525,7 +573,7 @@ space type).
   MERRYFAIR/SPACEWOOD/Humanscale partnerships apply to the Cohuman entity is
   unconfirmed. Do not re-add them until Tushar/Vaibhav confirm. `public/brands/`
   is still on disk pending that decision. **Exception:** the seating the 2026 catalogue
-  itself lists — Ergohuman (live), Spectrum mbm and Zita (to come) — the client cleared
+  itself lists — Ergohuman (live), and from 27 Nov 2026 Novo/Ovo, Vertic, Zeta and Alex (photos to come) — the client cleared
   to show as products. That clears the products, not a partnership or logo claim.
 - Pricing is shown only as a qualitative band (`budget`/`value`/`premium` →
   "Value"/"Mid"/"Premium") plus "Price on request" — whether real prices should

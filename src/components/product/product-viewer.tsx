@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { ImagePlaceholder } from "@/components/common/image-placeholder";
 import { cn } from "@/lib/utils";
 
 export interface ProductImage {
@@ -22,10 +23,26 @@ export interface ProductImage {
  * Selected = ink frame + ink bar + `aria-pressed`; no green (the header's dots are this
  * screen's only signal).
  */
-export function ProductViewer({ images, name }: { images: readonly ProductImage[]; name: string }) {
+export function ProductViewer({
+  images,
+  name,
+  pending = false,
+}: {
+  images: readonly ProductImage[];
+  name: string;
+  /** No photographs yet: show a labelled empty frame instead of nothing. */
+  pending?: boolean;
+}) {
   const [index, setIndex] = useState(0);
   const current = images[index] ?? images[0];
-  if (!current) return null;
+  if (!current) {
+    if (!pending) return null;
+    return (
+      <div className="relative aspect-[4/3] overflow-hidden border border-co-border bg-co-bg-alt sm:aspect-[16/10]">
+        <ImagePlaceholder hint="Photographs to come" alt={`${name}, photographs to come`} />
+      </div>
+    );
+  }
 
   return (
     <div>

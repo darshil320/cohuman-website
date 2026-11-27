@@ -11,6 +11,7 @@ import { useOverlayFocus } from "@/lib/use-overlay-focus";
 import { cn } from "@/lib/utils";
 import { HEADER_HEIGHT } from "@/lib/layout";
 import { fullNav, primaryNav } from "@/lib/nav";
+import { TeamMenu } from "@/components/layout/team-menu";
 import {
   COLLECTIONS_PANEL_ID,
   CollectionsPanel,
@@ -115,6 +116,22 @@ export function SiteHeader({ groups }: { groups: CollectionGroup[] }) {
           {primaryNav.map((item) => {
             const active = isActive(item.href);
             const isCollections = item.href === "/collections";
+            const itemClass = cn(
+              "co-data group relative block py-2 transition-colors duration-150",
+              onDark ? "text-co-panel-fg" : transparent || active ? "text-co-ink" : "text-co-muted hover:text-co-ink",
+            );
+            if (item.children) {
+              return (
+                <TeamMenu
+                  key={item.label}
+                  label={item.label}
+                  items={item.children}
+                  active={active}
+                  className={itemClass}
+                  onDark={onDark}
+                />
+              );
+            }
             return (
               <div key={item.href} className="relative">
                 <NavItem

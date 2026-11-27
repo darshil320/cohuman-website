@@ -9,7 +9,7 @@ import { PieceDetails } from "@/components/pieces/piece-details";
 import { Button } from "@/components/ui/button";
 import type { SpecRow } from "@/components/ui/spec-rows";
 import { WORKSPACE_WARRANTY, standardRows } from "@/components/product/spec-fields";
-import { catalog, pieceImages, pieceLeadImage, pieceSizeLabel, type Piece } from "@/lib/catalog";
+import { catalog, pieceImages, pieceLeadImage, pieceSizeLabel, type Designer, type Piece } from "@/lib/catalog";
 import { buildCollectionMenu, type CollectionGroup } from "@/lib/catalog/collection-menu";
 import { ALL_SERIES } from "@/lib/series";
 import { breadcrumbJsonLd } from "@/lib/seo/structured-data";
@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const piece = await catalog.getPiece(slug);
   if (!piece) return {};
   const title = `${piece.name} — ${piece.type}`;
+  const lead = pieceLeadImage(piece);
   return {
     title,
     description: piece.tagline,
@@ -44,8 +45,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${title} · ${siteConfig.name}`,
       description: piece.tagline,
       url: `/products/${piece.slug}`,
-      images: [pieceLeadImage(piece).src],
+      ...(lead ? { images: [lead.src] } : {}),
     },
+    // A page with no photographs yet is thin: keep it out of search until they arrive.
+    ...(piece.imagePending ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -56,7 +59,7 @@ const mm = (values: number[]) => `${values.join(" / ")}\u00A0mm`;
  * nothing (see `spec-fields.tsx`). Type A's three parts stand in for width / depth /
  * height. Nothing is invented.
  */
-function specRows(piece: Piece, groupLabel: string): SpecRow[] {
+function specRows(piece: Piece, groupLabel: string, designer: Designer | undefined): SpecRow[] {
   const { size, parts } = piece;
   return standardRows(
     {
@@ -85,7 +88,20 @@ function specRows(piece: Piece, groupLabel: string): SpecRow[] {
         // Catalogue v31, p. 68: 10 years for workspace systems, 5 years for other products.
         { k: "Warranty", v: piece.group === "workstations" ? WORKSPACE_WARRANTY : "5 years" },
         { k: "Collection", v: groupLabel },
-        ...(piece.designer ? [{ k: "Designed by", v: piece.designer }] : []),
+        ...(piece.designer
+          ? [
+              {
+                k: "Designed by",
+                v: designer ? (
+                  <Link href={`/designers#${designer.slug}`} className="underline underline-offset-4">
+                    {piece.designer}
+                  </Link>
+                ) : (
+                  piece.designer
+                ),
+              },
+            ]
+          : []),
       ],
     },
   );
@@ -148,12 +164,14 @@ function RelatedRail({ group, current }: { group: CollectionGroup; current: stri
 
 export default async function ProductPage({ params }: PageProps) {
   const { slug } = await params;
-  const [piece, collections, pieces] = await Promise.all([
+  const [piece, collections, pieces, designers] = await Promise.all([
     catalog.getPiece(slug),
     catalog.getCollections(),
     catalog.getPieces(),
+    catalog.getDesigners(),
   ]);
   if (!piece) notFound();
+  const designer = designers.find((entry) => entry.name === piece.designer);
 
   const groups = buildCollectionMenu({ collections, pieces, series: ALL_SERIES });
   const group = groups.find((g) => g.id === piece.group);
@@ -186,7 +204,8 @@ export default async function ProductPage({ params }: PageProps) {
         credit={group?.credit ?? (piece.designer ? `Designed by ${piece.designer}` : undefined)}
         lead={piece.tagline}
         images={galleryImages(piece)}
-        rows={specRows(piece, groupLabel)}
+        imagesPending={piece.imagePending}
+        rows={specRows(piece, groupLabel, designer)}
         subject={`${piece.name} — ${piece.type}`}
         secondary={
           <Button asChild variant="secondaryOnDark">

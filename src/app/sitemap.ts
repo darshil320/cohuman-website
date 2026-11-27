@@ -13,6 +13,7 @@ const STATIC_ROUTES = [
   "/services",
   "/projects",
   "/about",
+  "/designers",
   "/contact",
 ];
 
@@ -47,13 +48,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The demo catalog (/catalog, 16 illustrative products) is not real Cohuman product
   // data, so it is left out of the sitemap and marked noindex until real products replace it.
   // Designer collab and seating: each piece has its own page and its own photographs.
-  const pieceEntries: MetadataRoute.Sitemap = pieces.map((piece) => ({
-    url: `${siteConfig.url}/products/${piece.slug}`,
-    lastModified: CONTENT_REVISED.collections,
-    changeFrequency: "monthly",
-    priority: 0.6,
-    images: pieceImages(piece).map((image) => `${siteConfig.url}${image.src}`),
-  }));
+  const pieceEntries: MetadataRoute.Sitemap = pieces
+    .filter((piece) => !piece.imagePending)
+    .map((piece) => ({
+      url: `${siteConfig.url}/products/${piece.slug}`,
+      lastModified: CONTENT_REVISED.collections,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      images: pieceImages(piece).map((image) => `${siteConfig.url}${image.src}`),
+    }));
 
   return [...staticEntries, ...collectionEntries, ...pieceEntries, ...sectorEntries];
 }

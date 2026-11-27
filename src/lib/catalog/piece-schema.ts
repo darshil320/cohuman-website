@@ -80,12 +80,31 @@ export const pieceSchema = z.object({
   /** Cut-outs on white, in the catalogue's order; the first is the piece's card image. */
   /** May be empty when the piece is photographed only (power units shot on a desk). */
   views: z.array(pieceImageSchema.extend({ label: z.string().trim().min(1) })),
+  /**
+   * True while the product's photographs have not been supplied (the chairs the catalogue
+   * lists as "to come"). The page and its card show a labelled empty frame, the page is
+   * `noindex` and left out of the sitemap, and every field the source does not state reads
+   * "Not available". Remove the flag when the pictures are in.
+   */
+  imagePending: z.literal(true).optional(),
+  /**
+   * True where the room shot and the white-background renders show different products
+   * (DUET: the renders are the three seater, the room shot the two seater). A card's hover
+   * swap must change only the background (meeting of 27 Nov 2026), so such a card has no
+   * hover picture until a matching render is supplied. Remove the flag then.
+   */
+  noCardHover: z.literal(true).optional(),
   /** Named versions with their own render (Ergohuman's headrest, leg rest); shown in the viewer. */
   versions: z.array(pieceImageSchema.extend({ label: z.string().trim().min(1) })).optional(),
 });
 
 export const piecesSchema = z
-  .array(pieceSchema.refine((p) => p.scene || p.views.length > 0, "a piece needs a room shot or a view"))
+  .array(
+    pieceSchema.refine(
+      (p) => p.scene || p.views.length > 0 || p.imagePending,
+      "a piece needs a room shot or a view, or to be marked imagePending",
+    ),
+  )
   .refine((list) => new Set(list.map((p) => p.slug)).size === list.length, "piece slugs must be unique");
 
 export type Piece = z.infer<typeof pieceSchema>;
@@ -103,7 +122,9 @@ export function pieceImages(piece: Piece): { src: string; alt: string }[] {
   return [...(piece.scene ? [piece.scene] : []), ...(piece.photos ?? []), ...piece.views, ...(piece.versions ?? [])];
 }
 
-/** The picture that stands for a piece in a list: its room shot, else its first view. */
-export function pieceLeadImage(piece: Piece): { src: string; alt: string; kind: "scene" | "cutout" } {
-  return piece.scene ? { ...piece.scene, kind: "scene" } : { ...piece.views[0], kind: "cutout" };
+/** The picture that stands for a piece in a list: its room shot, else its first view; null while pending. */
+export function pieceLeadImage(piece: Piece): { src: string; alt: string; kind: "scene" | "cutout" } | null {
+  if (piece.scene) return { ...piece.scene, kind: "scene" };
+  const view = piece.views[0];
+  return view ? { ...view, kind: "cutout" } : null;
 }

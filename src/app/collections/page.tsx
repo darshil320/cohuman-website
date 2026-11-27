@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DesignerCard } from "@/components/about/designer-card";
 import { CollectionCard } from "@/components/collections/collection-card";
 import { CtaBand } from "@/components/common/cta-band";
 import { PageHero } from "@/components/common/page-hero";
@@ -37,7 +38,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * (`/collections#designer-collab`).
  */
 export default async function CollectionsPage() {
-  const [collections, pieces] = await Promise.all([catalog.getCollections(), catalog.getPieces()]);
+  const [collections, pieces, designers] = await Promise.all([
+    catalog.getCollections(),
+    catalog.getPieces(),
+    catalog.getDesigners(),
+  ]);
   const groups = buildCollectionMenu({ collections, pieces, series: ALL_SERIES });
 
   const itemList = itemListJsonLd(
@@ -72,6 +77,15 @@ export default async function CollectionsPage() {
             </div>
             <p className="max-w-[46ch] text-[15px] leading-[1.55] text-co-ink-soft lg:pb-2">{group.blurb}</p>
           </div>
+
+          {/* The designers of this group's collections, above its pictures (catalogue p. 5). */}
+          {designers
+            .filter((designer) => designer.collection.group === group.id)
+            .map((designer) => (
+              <div key={designer.slug} className="mb-[clamp(32px,4vw,56px)] max-w-[760px] border-b border-co-border pb-[clamp(24px,3vw,40px)]">
+                <DesignerCard designer={designer} layout="compact" />
+              </div>
+            ))}
 
           <StaggerContainer className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
             {group.items.map((item) => (

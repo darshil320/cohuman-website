@@ -1,8 +1,6 @@
 import {
   BOARD_SHADES,
-  CABLE_OPTIONS,
   CORE_OPTIONS,
-  CORNER_OPTIONS,
   EDGE_OPTIONS,
   FABRIC_SHADES,
   PARTITION_OPTIONS,
@@ -12,15 +10,14 @@ import {
 } from "@/lib/finishes";
 import {
   ALL_SERIES,
-  clampIndex,
-  sizeLabel,
   type SeriesConfig,
   type SeriesDefinition,
   type SeriesElement,
   type SeriesSwatch,
 } from "@/lib/series";
-import { POWER_OPTIONS } from "./power";
+import { clampToSpan, spanLabel, type Span } from "./range";
 import { SYSTEMS, findSystem, type SystemOption } from "./systems";
+import { tableTypesFor, type TableType } from "./table-types";
 
 /**
  * Configurator option model.
@@ -51,10 +48,16 @@ export interface TopOption {
   deps: number[];
   dia?: boolean;
   sq?: boolean;
-  /** Benches: sharing (face-to-face) or non-sharing (one row). */
+  /** Benches: sharing (face-to-face) or non-sharing (one row). Series data only. */
   sharing?: "sharing" | "non-sharing";
-  /** No sizes on record: quoted to the plan. */
-  toPlan?: boolean;
+}
+
+/** A configurator table: a seater-named type with its min–max range (`table-types.ts`). */
+export interface TableOption extends TopOption {
+  length: Span;
+  /** null on a round table. */
+  depth: Span | null;
+  depthNote?: string;
 }
 
 export interface FinishOption {
@@ -182,37 +185,41 @@ export function optionsForSlug(slug: string): SeriesOptions | null {
 }
 
 /* -------------------------------------------------------------------------------------
-   The configurator's specification (Nov 2026 rework, catalogue v31): system → top and
-   finish → partition → VOLT & BOLT → accessories → configuration and size.
+   The configurator's specification (rework of 27 Nov 2026, catalogue v31): system → top
+   and finish → screen and modesty panel → accessories → table type and size. Electrical
+   (VOLT & BOLT) and cable management are left out: they are settled when the customer
+   engages. Corner details are not offered.
 ------------------------------------------------------------------------------------- */
 
-/** A complete configuration, as chosen in the configurator. Slugs and codes only. */
+/** The working height of every workspace system, in millimetres. */
+export const WORKING_HEIGHT_MM = 750;
+
+/** A complete configuration, as chosen in the configurator. Slugs, codes and millimetres. */
 export interface Specification {
   systemSlug: string;
-  /** Table type; null where the system has none on record yet. */
+  /** Table type; null where the system offers none. */
   configSlug: string | null;
-  lenIndex: number;
-  depIndex: number;
+  /** Any whole millimetre value inside the table type's range; null = the range's minimum. */
+  lengthMm: number | null;
+  depthMm: number | null;
   frameShade: string | null;
   core: string;
   edge: string;
-  corner: string;
   /** A board shade code (CH-01…), or "veneer". */
   topShade: string;
-  /** null = no partition. */
+  /** null = no screen partition. */
   partition: string | null;
   fabric: string | null;
-  cable: string | null;
-  /** VOLT & BOLT unit; null = none. */
-  power: string | null;
+  /** Modesty panel — details to come in the catalogue, so a yes/no. */
+  modesty: boolean;
   accessories: readonly string[];
 }
 
 export interface ResolvedSpecification {
   system: SystemOption;
-  /** The table types this system offers, in catalogue order. */
-  tables: readonly TopOption[];
-  top: TopOption | null;
+  /** The table types this system offers, in the configurator's order. */
+  tables: readonly TableOption[];
+  top: TableOption | null;
   /** "1200 × 600 × 750 mm", or the reason there is no size. */
   size: string;
   length: number | null;
@@ -220,70 +227,56 @@ export interface ResolvedSpecification {
   frameShade: Swatch | null;
   core: PictureOption;
   edge: PictureOption;
-  corner: PictureOption;
   topShade: Swatch | null;
   veneer: boolean;
   partition: (PictureOption & { fabric: boolean }) | null;
   fabric: Swatch | null;
-  cable: PictureOption | null;
-  power: PictureOption | null;
+  modesty: boolean;
   accessories: readonly PictureOption[];
 }
 
 export const VENEER = "veneer";
 
-/** Size wording when a system's tables are sized to the plan. */
-export const TO_PLAN = "Not available — quoted to your plan";
+const NBSP = "\u00A0";
 
-function tablesFor(system: SystemOption): TopOption[] {
-  switch (system.tables.kind) {
-    case "series":
-    case "shared": {
-      const tops = optionsForSeries(system.tables.series).tops;
-      // A shared system borrows Stretch S's types and sizes, but never its renders: the
-      // photo would show the wrong leg.
-      return system.tables.kind === "series"
-        ? tops
-        : tops.map((top) => ({ ...top, image: "", imageAlt: "" }));
-    }
-    case "cabin":
-      return [
-        {
-          slug: "cabin",
-          name: "Cabin table",
-          shape: "rect",
-          seats: "1",
-          image: system.photo?.src ?? "",
-          imageAlt: system.photo?.alt ?? "",
-          lens: [],
-          deps: [],
-          toPlan: true,
-        },
-      ];
-    case "to-come":
-      return [];
-  }
+function toOption(type: TableType, system: SystemOption): TableOption {
+  // Stretch E and R show their room photograph on the cabin table until a render exists.
+  const photo = type.slug === "cabin" && !type.image ? system.photo : undefined;
+  return {
+    slug: type.slug,
+    name: type.name,
+    shape: type.shape,
+    seats: type.seats,
+    image: type.image || photo?.src || "",
+    imageAlt: type.imageAlt || photo?.alt || "",
+    lens: [],
+    deps: [],
+    dia: type.diameter,
+    length: type.length,
+    depth: type.depth,
+    depthNote: type.depthNote,
+  };
+}
+
+function tablesFor(system: SystemOption): TableOption[] {
+  return tableTypesFor(system.slug).map((type) => toOption(type, system));
 }
 
 export function defaultSpecification(systemSlug = SYSTEMS[0].slug): Specification {
   const system = findSystem(systemSlug);
-  const tables = tablesFor(system);
-  const series = system.tables.kind === "series" ? system.tables.series : null;
-  const first = tables.find((t) => t.slug === series?.defaultConfigSlug) ?? tables[0] ?? null;
+  const first = tablesFor(system)[0] ?? null;
   return {
     systemSlug: system.slug,
     configSlug: first?.slug ?? null,
-    lenIndex: 0,
-    depIndex: 0,
+    lengthMm: first?.length.min ?? null,
+    depthMm: first?.depth?.min ?? null,
     frameShade: system.frameShades[0]?.name ?? null,
     core: CORE_OPTIONS[0].slug,
     edge: EDGE_OPTIONS[0].slug,
-    corner: CORNER_OPTIONS[0].slug,
     topShade: BOARD_SHADES[0].code ?? VENEER,
     partition: null,
     fabric: null,
-    cable: null,
-    power: null,
+    modesty: false,
     accessories: [],
   };
 }
@@ -291,28 +284,45 @@ export function defaultSpecification(systemSlug = SYSTEMS[0].slug): Specificatio
 /** Picking a system re-seeds what depends on it (frame shade, table type); the rest stays. */
 export function withSystem(spec: Specification, systemSlug: string): Specification {
   const seeded = defaultSpecification(systemSlug);
-  return { ...spec, systemSlug, configSlug: seeded.configSlug, lenIndex: 0, depIndex: 0, frameShade: seeded.frameShade };
+  return {
+    ...spec,
+    systemSlug,
+    configSlug: seeded.configSlug,
+    lengthMm: seeded.lengthMm,
+    depthMm: seeded.depthMm,
+    frameShade: seeded.frameShade,
+  };
 }
 
-function sizeFor(system: SystemOption, top: TopOption | null, lenIndex: number, depIndex: number) {
-  if (!top) return { size: "Not available", length: null, depth: null };
-  if (top.toPlan || system.tables.kind === "cabin" || system.tables.kind === "to-come") {
-    return { size: TO_PLAN, length: null, depth: null };
-  }
-  const series = system.tables.series;
-  const config = series.configs.find((entry) => entry.slug === top.slug);
-  if (!config) return { size: "Not available", length: null, depth: null };
-  const len = clampIndex(lenIndex, top.lens.length);
-  const dep = clampIndex(depIndex, top.deps.length);
-  const length = top.lens[len];
-  const depth = top.dia ? null : top.sq ? length : (top.deps[dep] ?? null);
-  return { size: sizeLabel({ series, config, lenIndex: len, depIndex: dep }), length, depth };
+/** Picking a table type starts its size at the range's minimum; the customer then adjusts it. */
+export function withTable(spec: Specification, table: TableOption): Specification {
+  return { ...spec, configSlug: table.slug, lengthMm: table.length.min, depthMm: table.depth?.min ?? null };
+}
+
+/** "1200 × 600 × 750 mm", "Ø800 × 750 mm" for a round table. */
+export function sizeText(table: TableOption, length: number, depth: number | null): string {
+  const height = `${WORKING_HEIGHT_MM}${NBSP}mm`;
+  return table.dia || depth === null ? `Ø${length} × ${height}` : `${length} × ${depth} × ${height}`;
+}
+
+/** The ranges as quoted on the type's tile: "1200 – 2000 × 600 – 900 mm". */
+export function rangeText(table: TableOption): string {
+  const length = spanLabel(table.length).replace(`${NBSP}mm`, "");
+  if (!table.depth) return `Ø${spanLabel(table.length)}`;
+  return `${length} × ${spanLabel(table.depth)}`;
+}
+
+function sizeFor(table: TableOption | null, lengthMm: number | null, depthMm: number | null) {
+  if (!table) return { size: "Not available", length: null, depth: null };
+  const length = clampToSpan(lengthMm ?? table.length.min, table.length);
+  const depth = table.depth ? clampToSpan(depthMm ?? table.depth.min, table.depth) : null;
+  return { size: sizeText(table, length, depth), length, depth };
 }
 
 /**
- * Resolves a specification into the labels quoted to the customer. Sizes come from the
- * same `sizeLabel` the PDP uses, so the configurator and the product page can never
- * describe one table two ways.
+ * Resolves a specification into the labels quoted to the customer. Out-of-range sizes are
+ * pulled back inside the table type's range, so a stale value (a table type changed under
+ * it) can never reach the enquiry.
  */
 export function resolveSpecification(spec: Specification): ResolvedSpecification {
   const system = findSystem(spec.systemSlug);
@@ -326,17 +336,15 @@ export function resolveSpecification(spec: Specification): ResolvedSpecification
     system,
     tables,
     top,
-    ...sizeFor(system, top, spec.lenIndex, spec.depIndex),
+    ...sizeFor(top, spec.lengthMm, spec.depthMm),
     frameShade: system.frameShades.find((shade) => shade.name === spec.frameShade) ?? null,
     core: pick(CORE_OPTIONS, spec.core) ?? CORE_OPTIONS[0],
     edge: pick(EDGE_OPTIONS, spec.edge) ?? EDGE_OPTIONS[0],
-    corner: pick(CORNER_OPTIONS, spec.corner) ?? CORNER_OPTIONS[0],
     topShade: BOARD_SHADES.find((shade) => shade.code === spec.topShade) ?? null,
     veneer: spec.topShade === VENEER,
     partition,
     fabric: partition?.fabric ? (FABRIC_SHADES.find((shade) => shade.code === spec.fabric) ?? null) : null,
-    cable: pick(CABLE_OPTIONS, spec.cable),
-    power: pick(POWER_OPTIONS, spec.power),
+    modesty: spec.modesty,
     accessories: STORAGE_OPTIONS.filter((entry) => spec.accessories.includes(entry.slug)),
   };
 }

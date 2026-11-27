@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ImagePlaceholder } from "@/components/common/image-placeholder";
 import type { CollectionItem } from "@/lib/catalog/collection-menu";
 import { cn } from "@/lib/utils";
 
@@ -44,14 +45,18 @@ export function CollectionCard({
             : "aspect-[3/2] border border-co-border",
         )}
       >
-        <Image
-          src={item.image}
-          alt={item.imageAlt}
-          fill
-          sizes={sizes}
-          quality={90}
-          className={item.imageKind === "cutout" ? "co-cutout object-contain p-[8%]" : "object-cover"}
-        />
+        {item.imageKind === "pending" ? (
+          <ImagePlaceholder hint="Photograph to come" alt={item.imageAlt} />
+        ) : (
+          <Image
+            src={item.image}
+            alt={item.imageAlt}
+            fill
+            sizes={sizes}
+            quality={90}
+            className={item.imageKind === "cutout" ? "co-cutout object-contain p-[8%]" : "object-cover"}
+          />
+        )}
         {/*
           Boxed cards, pointer devices: the second picture wipes in over the first, left to
           right, while the frame is plotted — the piece, then the piece in its room (or a

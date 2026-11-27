@@ -27,9 +27,9 @@ import { TableFigure } from "./table-figure";
 /**
  * Quote configurator.
  *
- * Six steps over one specification object (Nov 2026 rework, catalogue v31): system (the
- * leg), top and finish, partition, VOLT & BOLT, accessories, then the configuration and
- * its fixed size. A plan drawing re-plots on every change, and under it the pictures of
+ * Five steps over one specification object (rework of 27 Nov 2026, catalogue v31): system
+ * (the leg), top and finish, screen and modesty panel, accessories, then the table and its
+ * size — any value inside the table type's range. A plan drawing re-plots on every change, and under it the pictures of
  * what is selected. Sizes are resolved through the same helpers the PDP uses.
  *
  * Pricing is deliberately absent: `estimate()` is the single seam that turns this into a
@@ -48,10 +48,9 @@ import { TableFigure } from "./table-figure";
 const STEPS: readonly { key: StepKey; label: string }[] = [
   { key: "system", label: "System" },
   { key: "top", label: "Top & finish" },
-  { key: "partition", label: "Partition" },
-  { key: "power", label: "VOLT & BOLT" },
+  { key: "panels", label: "Screen & panel" },
   { key: "accessories", label: "Accessories" },
-  { key: "config", label: "Configuration" },
+  { key: "config", label: "Table & size" },
 ];
 
 /** Breathing room between the sticky header and a step scrolled up to meet it. */
@@ -66,7 +65,13 @@ function asFinish(swatch: Swatch | null, applies: FinishOption["applies"]): Fini
 /** The plan needs a table to draw; a system with none on record draws a plain desk. */
 const PLAIN_DESK: TopOption = { slug: "desk", name: "Desk", shape: "rect", seats: "", image: "", imageAlt: "", lens: [], deps: [] };
 
-/** Pictures of what is selected, in build order: table, leg, top, partition, power. */
+/** The plan's leg layout follows the table: a bench for two or more seats, two legs for a round top. */
+function legNameFor(top: TopOption): string {
+  if (top.dia) return "Two legs";
+  return Number.parseInt(top.seats, 10) >= 2 ? "Bench legs" : "Four legs";
+}
+
+/** Pictures of what is selected, in build order: table, leg, top core and edge, screen. */
 function selectionImages(resolved: ResolvedSpecification): ProductImage[] {
   const { system, top } = resolved;
   const table = top?.image
@@ -79,7 +84,6 @@ function selectionImages(resolved: ResolvedSpecification): ProductImage[] {
     { src: resolved.core.src, alt: resolved.core.name, label: resolved.core.name },
     { src: resolved.edge.src, alt: `${resolved.edge.name} edge`, label: `${resolved.edge.name} edge` },
     resolved.partition ? { src: resolved.partition.src, alt: resolved.partition.name, label: resolved.partition.name } : null,
-    resolved.power ? { src: resolved.power.src, alt: resolved.power.name, label: resolved.power.name } : null,
   ].filter((part): part is { src: string; alt: string; label: string } => part !== null);
   return [...table, ...parts.map((part) => ({ ...part, kind: "scene" as const }))];
 }
@@ -133,7 +137,7 @@ export function Configurator() {
   const price = useMemo(() => estimate(resolved), [resolved]);
   const images = useMemo(() => selectionImages(resolved), [resolved]);
   const top = resolved.top ?? PLAIN_DESK;
-  const legName = top.sharing || /bench/i.test(top.name) ? "Bench legs" : "Four legs";
+  const legName = legNameFor(top);
 
   function sendSpecification() {
     // The subject is the one-line interest (the API caps it at 200 characters); the full
@@ -167,7 +171,7 @@ export function Configurator() {
           wordmark={resolved.system.name}
           size={resolved.size}
         />
-        {/* What is selected, as pictures: the table, its leg, the top, partition and power. */}
+        {/* What is selected, as pictures: the table, its leg, the top and the screen. */}
         <ProductViewer key={images.map((image) => image.src).join("|")} images={images} name="Your selection" />
       </div>
 

@@ -71,14 +71,12 @@ export const PROS_CONFIGS: SeriesConfig[] = [
     image: "/pros/single-desk.jpg",
     imageAlt: "Stretch S cabin table with modesty panel",
     finish: "oak",
-    lens: [1200, 1400, 1500, 1600, 1800, 2000],
+    // Standard range only (meeting of 27 Nov 2026): the cabin table's long-beam code, which
+    // PROS.pdf never printed, is dropped and with it the 1800 and 2000 lengths it covered.
+    lens: [1200, 1400, 1500, 1600],
     deps: [600, 700, 750, 900],
     seats: "1",
-    variants: [
-      { lens: [1200, 1400, 1500, 1600], code: "CHSS-ST-SB160", bom: [MEDIUM_BEAM("1 pc"), FOUR_LEG] },
-      // No single table at 1800/2000 in the PDF; the long-beam desk schedule (manager table) is.
-      { lens: [1800, 2000], code: "CHSS-ST-SB200", bom: [LONG_BEAM("1 pc"), FOUR_LEG] },
-    ],
+    bom: [MEDIUM_BEAM("1 pc"), FOUR_LEG],
   },
   {
     slug: "return",

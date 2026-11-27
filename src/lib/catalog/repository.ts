@@ -9,6 +9,7 @@ import type {
   Service,
   Space,
 } from "./types";
+import type { Designer } from "./designer-schema";
 import type { Piece } from "./piece-schema";
 
 // Swappable seam: today `LocalCatalogRepository` (src/lib/catalog/local-repository.ts)
@@ -29,6 +30,8 @@ export interface CatalogRepository {
   getSpaces(): Promise<Space[]>;
   getServices(): Promise<Service[]>;
   getFounders(): Promise<Founder[]>;
+  /** Designers credited on the Designer collab, with their own page at /designers. */
+  getDesigners(): Promise<Designer[]>;
   /** Single products with their own page: Designer collab and seating. */
   getPieces(): Promise<Piece[]>;
   getPiece(slug: string): Promise<Piece | null>;

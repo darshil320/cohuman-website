@@ -102,6 +102,7 @@
       "src": "/pieces/duet/scene.jpg",
       "alt": "DUET two-seater sofa with a tan outer shell and white cushions in a lounge"
     },
+    "noCardHover": true,
     "views": [
       {
         "src": "/pieces/duet/top.jpg",
@@ -403,6 +404,46 @@
         "alt": "The grey Ergohuman chair, close up on its mesh back and armrest"
       }
     ]
+  },
+  {
+    "slug": "novo-ovo",
+    "name": "Novo/Ovo",
+    "type": "Office chair",
+    "group": "seating",
+    "tagline": "Photographs and details to come.",
+    "about": "Photographs and details of the Novo/Ovo chair are to come.",
+    "imagePending": true,
+    "views": []
+  },
+  {
+    "slug": "vertic",
+    "name": "Vertic",
+    "type": "Office chair",
+    "group": "seating",
+    "tagline": "Photographs and details to come.",
+    "about": "Photographs and details of the Vertic chair are to come.",
+    "imagePending": true,
+    "views": []
+  },
+  {
+    "slug": "zeta",
+    "name": "Zeta",
+    "type": "Office chair",
+    "group": "seating",
+    "tagline": "Photographs and details to come.",
+    "about": "Photographs and details of the Zeta chair are to come.",
+    "imagePending": true,
+    "views": []
+  },
+  {
+    "slug": "alex",
+    "name": "Alex",
+    "type": "Office chair",
+    "group": "seating",
+    "tagline": "Photographs and details to come.",
+    "about": "Photographs and details of the Alex chair are to come.",
+    "imagePending": true,
+    "views": []
   },
   {
     "slug": "type-a",

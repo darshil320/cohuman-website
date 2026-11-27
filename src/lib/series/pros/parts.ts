@@ -6,7 +6,7 @@ import type { SeriesPart } from "../types";
  *
  * `focus` was measured off `/pros/bench-2.jpg` — the near-elevation render, which is the
  * only shot where the chassis reads honestly. Four parts (horizontal bar, vertical cable
- * channel, side bar, wires box) sit inside the assembly and are not visible in any render
+ * channel, side bar, wire box) sit inside the assembly and are not visible in any render
  * the manufacturer ships, so they carry no focus and the stage says as much rather than
  * pointing a number at a plausible-looking pixel.
  */
@@ -101,9 +101,9 @@ export const PROS_PARTS: SeriesPart[] = [
   // "Side bar" removed (Nov 2026 review): it is not visible in the anatomy image.
   {
     n: "9",
-    name: "Wires box",
+    name: "Wire box",
     group: "Cable management",
-    why: "A hinged box under the top for adaptors, so bricks never sit on the floor.",
+    why: "A round metal cable tray hidden under the centre of the top, for adaptors and spare cable, so bricks never sit on the floor.",
     rows: [
       { k: "Material", v: "0.7mm metal sheet" },
       { k: "Finishing", v: "Powder coating, 80–120 microns" },

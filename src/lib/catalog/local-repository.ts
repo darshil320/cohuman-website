@@ -1,5 +1,6 @@
 import categoriesData from "@/data/categories.json";
 import collectionsData from "@/data/collections.json";
+import designersData from "@/data/designers.json";
 import foundersData from "@/data/founders.json";
 import piecesData from "@/data/pieces.json";
 import productsData from "@/data/products.json";
@@ -8,6 +9,7 @@ import sectorsData from "@/data/sectors.json";
 import servicesData from "@/data/services.json";
 import spacesData from "@/data/spaces.json";
 import { collectionsSchema } from "./collection-schema";
+import { designersSchema, type Designer } from "./designer-schema";
 import { foundersSchema } from "./founder-schema";
 import { piecesSchema, type Piece } from "./piece-schema";
 import type { CatalogRepository } from "./repository";
@@ -37,6 +39,8 @@ const spaces = spacesData as Space[];
 // Parsed, not cast: founders.json is hand-edited, and a bad entry should fail the build
 // with a readable message rather than render a broken card.
 const founders: Founder[] = foundersSchema.parse(foundersData);
+// Parsed for the same reason: designers.json names a photo file and a bio quoted publicly.
+const designers: Designer[] = designersSchema.parse(designersData);
 // Parsed, not cast: pieces name image files and catalogue sizes quoted to customers.
 const pieces: Piece[] = piecesSchema.parse(piecesData);
 
@@ -97,6 +101,10 @@ export class LocalCatalogRepository implements CatalogRepository {
 
   async getFounders(): Promise<Founder[]> {
     return founders;
+  }
+
+  async getDesigners(): Promise<Designer[]> {
+    return designers;
   }
 
   async getPieces(): Promise<Piece[]> {

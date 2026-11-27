@@ -12,6 +12,8 @@ interface ProductSpecLayoutProps {
   credit?: string;
   lead?: string;
   images: readonly ProductImage[];
+  /** No photographs yet — the viewer shows a labelled empty frame. */
+  imagesPending?: boolean;
   rows: readonly SpecRow[];
   /** Quote subject and spec-sheet file name. */
   subject: string;
@@ -36,6 +38,7 @@ export function ProductSpecLayout({
   credit,
   lead,
   images,
+  imagesPending,
   rows,
   subject,
   panelExtra,
@@ -54,7 +57,7 @@ export function ProductSpecLayout({
             {credit ? <p className="co-data mt-4 text-co-ink">{credit}</p> : null}
             {lead ? <p className="co-lead mt-6 max-w-[46ch]">{lead}</p> : null}
             <div className="mt-[clamp(32px,4vw,56px)]">
-              <ProductViewer images={images} name={title} />
+              <ProductViewer images={images} name={title} pending={imagesPending} />
             </div>
           </div>
 

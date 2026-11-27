@@ -38,9 +38,10 @@ const HERO_CONFIG_SLUG = "face-to-face";
 function designerItems(pieces: Piece[]): CollectionItem[] {
   return pieces
     .filter((piece) => piece.group === "designer-collab")
-    .map((piece) => {
+    .flatMap((piece): CollectionItem[] => {
       const lead = pieceLeadImage(piece);
-      return {
+      if (!lead) return [];
+      return [{
         slug: piece.slug,
         title: piece.name,
         line: piece.type,
@@ -48,7 +49,7 @@ function designerItems(pieces: Piece[]): CollectionItem[] {
         image: lead.src,
         imageAlt: lead.alt,
         imageKind: lead.kind,
-      };
+      }];
     });
 }
 

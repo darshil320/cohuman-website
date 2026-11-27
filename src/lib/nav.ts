@@ -1,6 +1,8 @@
 export interface NavLink {
   label: string;
   href: string;
+  /** A menu under this entry (Team). The desktop bar opens it; the phone menu lists it flat. */
+  children?: NavLink[];
 }
 
 export const primaryNav: NavLink[] = [
@@ -10,12 +12,23 @@ export const primaryNav: NavLink[] = [
   // B2B is reached from the Collections drawer and the footer, not the bar.
   // Solutions left the bar (Nov 2026 review); still in the footer and fullNav.
   { label: "Projects", href: "/projects" },
+  // Team groups the people pages (meeting of 27 Nov 2026): the founders, and the designers
+  // whose collections Cohuman makes — more are added to designers.json as collections join.
+  {
+    label: "Team",
+    href: "/designers",
+    children: [
+      { label: "Founders", href: "/about#founders" },
+      { label: "Designers", href: "/designers" },
+    ],
+  },
   { label: "About", href: "/about" },
 ];
 
 export const fullNav: NavLink[] = [
   { label: "Home", href: "/" },
-  ...primaryNav,
+  // A phone menu has no room for a submenu: Team's entries sit in it directly.
+  ...primaryNav.flatMap((link) => link.children ?? [link]),
   { label: "Solutions", href: "/solutions" },
   { label: "Configure", href: "/configure" },
   { label: "Services", href: "/services" },

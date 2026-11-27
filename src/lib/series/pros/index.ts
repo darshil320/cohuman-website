@@ -57,8 +57,8 @@ export const PROS_SERIES: SeriesDefinition = {
       "Our team quotes PROS with the beam schedule worked out — so what you receive is a component list and a drawing, not a line item.",
   },
 
-  // TODO(client): confirm these with Tushar/Vaibhav, then replace the codes in
-  // ./configs.ts and empty this list. CHSS-ST-SB200 is the single table at 1800/2000,
-  // which the catalogue offers and PROS.pdf gives no code for.
-  inferredCodes: ["CHSS-WBOX-PC", "CHSS-ST-SB200"],
+  // TODO(client): confirm with Tushar/Vaibhav, then replace the code in ./configs.ts (the
+  // meeting table, phase 2) and empty this list. The cabin table's inferred long-beam code
+  // (CHSS-ST-SB200) was dropped on 27 Nov 2026.
+  inferredCodes: ["CHSS-WBOX-PC"],
 };
