@@ -189,8 +189,11 @@ drifting.
   main menu (Team → Founders, Designers; the phone menu lists them flat). Adding a designer =
   one JSON entry + their pieces' `designer` field. His photo is not on file: the card shows a
   labelled empty frame until `public/designers/<slug>.jpg` and a `photo` entry are added.
-- **Seating**: Spectrum mbm is gone (it was never a single chair). Novo/Ovo, Vertic, Zeta and
-  Alex are in `pieces.json` with `imagePending: true` — labelled empty frame, `noindex`, no
+- **Seating**: Spectrum mbm is gone (it was never a single chair). **Zeta and Alex are live**
+  (1 Dec 2026, from the client's Drive folder: the supplier's red corner logo inpainted out,
+  cropped, 1400px; Zeta's features from the supplier's "Zita" brochure; Alex has no
+  specification, so its copy describes only what the photographs show). Novo/Ovo and Vertic
+  are in `pieces.json` with `imagePending: true` — labelled empty frame, `noindex`, no
   sitemap/llms entry — until photographs and details arrive (CoHuman Drive folder, newest
   catalogue). Spellings unconfirmed ("Novo/Ovo" one chair or two; the catalogue says "Zita").
 - **Card hover** must show the same product as the white view. DUET's renders are the three

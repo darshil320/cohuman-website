@@ -430,20 +430,137 @@
     "name": "Zeta",
     "type": "Office chair",
     "group": "seating",
-    "tagline": "Photographs and details to come.",
-    "about": "Photographs and details of the Zeta chair are to come.",
-    "imagePending": true,
-    "views": []
+    "tagline": "A mesh-back workstation chair with a coloured lumbar band.",
+    "about": "Zeta has a mesh back in a curved frame, a coloured band across the lumbar and an upholstered seat. It runs on a single-lock synchro mechanism, a chrome claw base and 60 mm castors.",
+    "availableAs": [
+      "White frame, 2D adjustable armrests",
+      "Black frame, 1D adjustable armrests"
+    ],
+    "colours": [
+      "Grey",
+      "Teal",
+      "Yellow",
+      "Red"
+    ],
+    "finish": "Mesh back, upholstered seat, chrome claw base",
+    "details": [
+      {
+        "title": "Features",
+        "lines": [
+          "Single-lock synchro mechanism.",
+          "Chrome claw base.",
+          "60 mm castors.",
+          "Armrests adjust in two directions on the white frame and one on the black frame.",
+          "A workstation version comes on a nylon base."
+        ]
+      }
+    ],
+    "views": [
+      {
+        "src": "/pieces/zeta/three-quarter.jpg",
+        "alt": "Zeta chair with a white frame and grey band, from the three-quarter view",
+        "label": "Three-quarter"
+      },
+      {
+        "src": "/pieces/zeta/front.jpg",
+        "alt": "Zeta chair with a white frame and grey band, from the front",
+        "label": "Front"
+      },
+      {
+        "src": "/pieces/zeta/side.jpg",
+        "alt": "Zeta chair with a white frame, from the side",
+        "label": "Side"
+      },
+      {
+        "src": "/pieces/zeta/back.jpg",
+        "alt": "Zeta chair with a white frame and grey band, from the back",
+        "label": "Back"
+      }
+    ],
+    "versions": [
+      {
+        "src": "/pieces/zeta/teal-front.jpg",
+        "alt": "Zeta chair with a teal lumbar band, from the front",
+        "label": "Teal band"
+      },
+      {
+        "src": "/pieces/zeta/teal-back.jpg",
+        "alt": "Zeta chair with a teal lumbar band, from the back",
+        "label": "Teal band, back"
+      },
+      {
+        "src": "/pieces/zeta/teal-side.jpg",
+        "alt": "Zeta chair with a teal lumbar band, from the side",
+        "label": "Teal band, side"
+      }
+    ]
   },
   {
     "slug": "alex",
     "name": "Alex",
     "type": "Office chair",
     "group": "seating",
-    "tagline": "Photographs and details to come.",
-    "about": "Photographs and details of the Alex chair are to come.",
-    "imagePending": true,
-    "views": []
+    "tagline": "A grey mesh-back chair in a white frame, on a polished five-star base.",
+    "about": "Alex pairs a grey mesh back, held in a white frame, with an upholstered grey seat, black armrests and a polished aluminium five-star base on castors. It comes as a high-back chair with a headrest and as a mid-back chair without one.",
+    "availableAs": [
+      "High back, with headrest",
+      "Mid back"
+    ],
+    "finish": "Grey mesh back, white frame, grey upholstered seat, polished aluminium base",
+    "views": [
+      {
+        "src": "/pieces/alex/front.jpg",
+        "alt": "Alex high-back chair from the front",
+        "label": "Front"
+      },
+      {
+        "src": "/pieces/alex/three-quarter.jpg",
+        "alt": "Alex high-back chair from the three-quarter view",
+        "label": "Three-quarter"
+      },
+      {
+        "src": "/pieces/alex/side.jpg",
+        "alt": "Alex high-back chair from the side",
+        "label": "Side"
+      },
+      {
+        "src": "/pieces/alex/rear-three-quarter.jpg",
+        "alt": "Alex high-back chair from behind, at an angle",
+        "label": "Rear three-quarter"
+      },
+      {
+        "src": "/pieces/alex/back.jpg",
+        "alt": "Alex high-back chair from the back",
+        "label": "Back"
+      },
+      {
+        "src": "/pieces/alex/detail-arm.jpg",
+        "alt": "The armrest and upholstered seat of the Alex chair",
+        "label": "Armrest and seat"
+      },
+      {
+        "src": "/pieces/alex/detail-base.jpg",
+        "alt": "The mechanism and polished base of the Alex chair",
+        "label": "Mechanism and base"
+      },
+      {
+        "src": "/pieces/alex/detail-back.jpg",
+        "alt": "The white back frame and lumbar support of the Alex chair",
+        "label": "Back frame"
+      }
+    ],
+    "versions": [
+      {
+        "src": "/pieces/alex/mid-back-front.jpg",
+        "alt": "Alex mid-back chair from the front",
+        "label": "Mid back"
+      },
+      {
+        "src": "/pieces/alex/mid-back-three-quarter.jpg",
+        "alt": "Alex mid-back chair from the three-quarter view",
+        "label": "Mid back, three-quarter"
+      }
+    ]
   },
   {
     "slug": "type-a",

@@ -113,13 +113,22 @@ describe("seating lineup (meeting of 27 Nov 2026)", () => {
 
   it("marks the chairs without photographs as pending and gives them no invented specification", async () => {
     const pieces = await repo.getPieces();
-    for (const slug of ["novo-ovo", "vertic", "zeta", "alex"]) {
+    for (const slug of ["novo-ovo", "vertic"]) {
       const piece = pieces.find((p) => p.slug === slug)!;
       expect(piece.imagePending, slug).toBe(true);
       expect(piece.views, slug).toEqual([]);
       expect(pieceLeadImage(piece), slug).toBeNull();
       expect(piece.size, slug).toBeUndefined();
       expect(piece.availableAs, slug).toBeUndefined();
+    }
+  });
+
+  it("shows Zeta and Alex with their own photographs (1 Dec 2026)", async () => {
+    const pieces = await repo.getPieces();
+    for (const slug of ["zeta", "alex"]) {
+      const piece = pieces.find((p) => p.slug === slug)!;
+      expect(piece.imagePending, slug).toBeUndefined();
+      expect(piece.views.length, slug).toBeGreaterThan(2);
     }
   });
 
