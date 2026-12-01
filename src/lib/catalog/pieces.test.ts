@@ -99,36 +99,32 @@ describe("src/data/pieces.json", () => {
 });
 
 describe("seating lineup (meeting of 27 Nov 2026)", () => {
-  it("lists Ergohuman, Novo/Ovo, Vertic, Zeta and Alex, and no Spectrum", async () => {
+  it("lists Ergohuman, Ovo, Vertiq, Zeta and Alex, and no Spectrum", async () => {
     const pieces = await repo.getPieces();
     expect(pieces.filter((p) => p.group === "seating").map((p) => p.name)).toEqual([
       "Ergohuman",
-      "Novo/Ovo",
-      "Vertic",
+      "Ovo",
+      "Vertiq",
       "Zeta",
       "Alex",
     ]);
     expect(pieces.some((p) => /spectrum/i.test(p.name))).toBe(false);
   });
 
-  it("marks the chairs without photographs as pending and gives them no invented specification", async () => {
+  it("names no supplier and quotes no price for the Spectra-sourced chairs", async () => {
     const pieces = await repo.getPieces();
-    for (const slug of ["novo-ovo", "vertic"]) {
-      const piece = pieces.find((p) => p.slug === slug)!;
-      expect(piece.imagePending, slug).toBe(true);
-      expect(piece.views, slug).toEqual([]);
-      expect(pieceLeadImage(piece), slug).toBeNull();
-      expect(piece.size, slug).toBeUndefined();
-      expect(piece.availableAs, slug).toBeUndefined();
+    for (const slug of ["ovo", "vertiq"]) {
+      const text = JSON.stringify(pieces.find((p) => p.slug === slug));
+      expect(text, slug).not.toMatch(/aeroniq|nexa|spectra|solitaire|price|₹|\brs\b/i);
     }
   });
 
-  it("shows Zeta and Alex with their own photographs (1 Dec 2026)", async () => {
+  it("shows every chair with its own photographs (1 Dec 2026)", async () => {
     const pieces = await repo.getPieces();
-    for (const slug of ["zeta", "alex"]) {
+    for (const slug of ["zeta", "alex", "ovo", "vertiq"]) {
       const piece = pieces.find((p) => p.slug === slug)!;
       expect(piece.imagePending, slug).toBeUndefined();
-      expect(piece.views.length, slug).toBeGreaterThan(2);
+      expect(piece.views.length + (piece.photos?.length ?? 0), slug).toBeGreaterThan(2);
     }
   });
 

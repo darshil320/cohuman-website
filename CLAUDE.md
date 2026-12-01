@@ -192,10 +192,13 @@ drifting.
 - **Seating**: Spectrum mbm is gone (it was never a single chair). **Zeta and Alex are live**
   (1 Dec 2026, from the client's Drive folder: the supplier's red corner logo inpainted out,
   cropped, 1400px; Zeta's features from the supplier's "Zita" brochure; Alex has no
-  specification, so its copy describes only what the photographs show). Novo/Ovo and Vertic
-  are in `pieces.json` with `imagePending: true` — labelled empty frame, `noindex`, no
-  sitemap/llms entry — until photographs and details arrive (CoHuman Drive folder, newest
-  catalogue). Spellings unconfirmed ("Novo/Ovo" one chair or two; the catalogue says "Zita").
+  specification, so its copy describes only what the photographs show). **Ovo and Vertiq are live** too
+  (1 Dec 2026): the supplier's "Spectra" range renamed for Cohuman — Nexa → **Ovo** (loop arms,
+  centre tilt), Aeroniq → **Vertiq** (1D arms, single-lock synchro), per the note in the Drive
+  folder. Showroom photos from the supplier brochure and WhatsApp shots (room shots, so `scene`
+  + `photos`, never multiplied; supplier booth shots with "channel partner" text excluded).
+  Never show the supplier's names or its brochure prices. `imagePending` stays in the schema for
+  the next product without photographs.
 - **Card hover** must show the same product as the white view. DUET's renders are the three
   seater, its room shot the two seater, so it has `noCardHover: true` until a matching render
   exists; the other seven designer pieces were checked by eye and match.

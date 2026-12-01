@@ -406,23 +406,139 @@
     ]
   },
   {
-    "slug": "novo-ovo",
-    "name": "Novo/Ovo",
+    "slug": "ovo",
+    "name": "Ovo",
     "type": "Office chair",
     "group": "seating",
-    "tagline": "Photographs and details to come.",
-    "about": "Photographs and details of the Novo/Ovo chair are to come.",
-    "imagePending": true,
+    "tagline": "A chair whose armrests run in one loop, in mesh or cushion backs.",
+    "about": "Ovo's armrests are a single loop that wraps around the seat. It comes with a mesh back with lumbar support or a fully upholstered cushion back, in high, mid and low heights, on a centre-tilt mechanism. The seat is PU-moulded with an upholstered pan. Seat, loop and frame colours vary by order.",
+    "availableAs": [
+      "Mesh: high back, mid back, low back",
+      "Cushion: high back, mid back, low back"
+    ],
+    "finish": "Mesh or upholstered back; seat and loop colours by order",
+    "details": [
+      {
+        "title": "Construction",
+        "lines": [
+          "Nylon base on nylon castors.",
+          "PU-moulded seat with an upholstered pan.",
+          "Loop armrests.",
+          "Centre-tilt mechanism.",
+          "Double-cone gas lift."
+        ]
+      }
+    ],
+    "noCardHover": true,
+    "scene": {
+      "src": "/pieces/ovo/scene.jpg",
+      "alt": "Ovo high-back mesh chair with headrest, an orange seat and orange loop armrests"
+    },
+    "photos": [
+      {
+        "src": "/pieces/ovo/high-back-side.jpg",
+        "alt": "Ovo high-back mesh chair with orange loop armrests, from the side",
+        "label": "High back, side"
+      },
+      {
+        "src": "/pieces/ovo/high-back-rear.jpg",
+        "alt": "Ovo high-back chair from behind, with a red loop and black base",
+        "label": "High back, rear"
+      },
+      {
+        "src": "/pieces/ovo/mid-back-front.jpg",
+        "alt": "Ovo mid-back mesh chair with a red seat on a white base",
+        "label": "Mid back, front"
+      },
+      {
+        "src": "/pieces/ovo/mid-back-rear.jpg",
+        "alt": "Ovo mid-back chair from behind, with a red loop and white frame",
+        "label": "Mid back, rear"
+      },
+      {
+        "src": "/pieces/ovo/low-back-front.jpg",
+        "alt": "Ovo low-back mesh chair with a blue seat and loop",
+        "label": "Low back"
+      },
+      {
+        "src": "/pieces/ovo/cushion-front.jpg",
+        "alt": "Ovo mid-back cushion chair in blue",
+        "label": "Cushion back"
+      },
+      {
+        "src": "/pieces/ovo/cushion-low-back.jpg",
+        "alt": "Ovo low-back cushion chair in grey",
+        "label": "Cushion, low back"
+      }
+    ],
     "views": []
   },
   {
-    "slug": "vertic",
-    "name": "Vertic",
+    "slug": "vertiq",
+    "name": "Vertiq",
     "type": "Office chair",
     "group": "seating",
-    "tagline": "Photographs and details to come.",
-    "about": "Photographs and details of the Vertic chair are to come.",
-    "imagePending": true,
+    "tagline": "A task chair with adjustable armrests and a synchro mechanism, in mesh or cushion backs.",
+    "about": "Vertiq comes with a mesh back with lumbar support or a fully upholstered cushion back, in high, mid and low heights. The seat is PU-moulded with an upholstered pan, the armrests adjust in height, and a single-lock synchro mechanism tilts seat and back together. Seat and frame colours vary by order.",
+    "availableAs": [
+      "Mesh: high back, mid back, low back",
+      "Cushion: high back, mid back"
+    ],
+    "finish": "Mesh or upholstered back; seat colours by order",
+    "details": [
+      {
+        "title": "Construction",
+        "lines": [
+          "Nylon base on nylon castors.",
+          "PU-moulded seat with an upholstered pan.",
+          "Armrests adjustable in one direction (1D).",
+          "Single-lock synchro mechanism.",
+          "Double-cone gas lift."
+        ]
+      }
+    ],
+    "noCardHover": true,
+    "scene": {
+      "src": "/pieces/vertiq/scene.jpg",
+      "alt": "Vertiq high-back mesh chair with headrest and an orange seat on a white base"
+    },
+    "photos": [
+      {
+        "src": "/pieces/vertiq/high-back-front.jpg",
+        "alt": "Vertiq high-back mesh chair with a grey seat",
+        "label": "High back, front"
+      },
+      {
+        "src": "/pieces/vertiq/high-back-rear.jpg",
+        "alt": "Vertiq high-back chair from behind, with an orange loop under the back",
+        "label": "High back, rear"
+      },
+      {
+        "src": "/pieces/vertiq/mid-back-front.jpg",
+        "alt": "Vertiq mid-back mesh chair with a red seat",
+        "label": "Mid back, front"
+      },
+      {
+        "src": "/pieces/vertiq/mid-back-rear.jpg",
+        "alt": "Vertiq mid-back chair from behind, with a blue loop",
+        "label": "Mid back, rear"
+      },
+      {
+        "src": "/pieces/vertiq/mid-back-side.jpg",
+        "alt": "Vertiq mid-back chair with a black mesh back and green seat, from the side",
+        "label": "Mid back, side"
+      },
+      {
+        "src": "/pieces/vertiq/low-back-side.jpg",
+        "alt": "Vertiq low-back mesh chair with a black seat",
+        "label": "Low back"
+      },
+      {
+        "src": "/pieces/vertiq/cushion-front.jpg",
+        "alt": "Vertiq high-back cushion chair in grey with a headrest",
+        "label": "Cushion back"
+      }
+    ],
     "views": []
   },
   {
