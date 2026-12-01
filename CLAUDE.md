@@ -187,8 +187,8 @@ drifting.
   **"Strategic design partner"**. No studio name and no write-up (client, 1 Dec 2026: the drafted paragraph was wrong; add `bio` when the approved text arrives). Designer collab product pages have no Spec sheet button (`specSheet={false}`), the sheet was not correct. A compact card sits
   under the Designer collab heading on /collections; **`/designers`** is under **Team** in the
   main menu (Team → Founders, Designers; the phone menu lists them flat). Adding a designer =
-  one JSON entry + their pieces' `designer` field. His photo is not on file: the card shows a
-  labelled empty frame until `public/designers/<slug>.jpg` and a `photo` entry are added.
+  one JSON entry + their pieces' `designer` field. His photo is in (`public/designers/parth-makwana.jpg`, 1 Dec 2026; the client's file is
+  small, 422px wide).
 - **Seating**: Spectrum mbm is gone (it was never a single chair). **Zeta and Alex are live**
   (1 Dec 2026, from the client's Drive folder: the supplier's red corner logo inpainted out,
   cropped, 1400px; Zeta's features from the supplier's "Zita" brochure; Alex has no
@@ -202,9 +202,17 @@ drifting.
 - **Card hover** must show the same product as the white view. DUET's renders are the three
   seater, its room shot the two seater, so it has `noCardHover: true` until a matching render
   exists; the other seven designer pieces were checked by eye and match.
-- **/about factory**: machines on white with their names (`src/lib/factory-machines.ts`,
-  files in `public/factory/machines/`) replace the six floor photographs as soon as any machine
-  picture exists (the factory is not photoshoot-ready for at least a month).
+- **/about factory**: six machines on white with name, make and model (`src/lib/factory-machines.ts`,
+  files in `public/factory/machines/`), in the client's order of 1 Dec 2026: Felder K 700 S panel
+  saw, Felder G 580 Classic edge bander, Jai 150 ton 10 × 4 ft cold press, Jai J-1325 VT CNC,
+  Jai J-2103+ multi-boring, Jai J-2500 manual edge bander. The client named the makes, so
+  they are shown (no country of origin). Background removed with BiRefNet (the panel saw's mask
+  merged with SAM's; its sliding table runs off both edges of the original photo). The dust
+  collector was photographed but is not on the client's list: its file stays, it is not shown.
+- **Square and Loop legs** have pictures (1 Dec 2026, client's Drive folders): a leg tile in
+  `public/configurator/leg-{square,loop}-legs.jpg` and a photograph standing in for the table
+  render (`public/square-legs/meeting.jpg`, `public/loop-legs/cluster.jpg`). The folders also held
+  another maker's brochure pages (d'furn, logo and layout) — not used. No frame shades yet.
 - Accessory photos had the supplier's logo ("acurvy") retouched out (7 files in
   `public/pieces/{pop-up-box,cable-cubby,floor-box}`); the floor-box sticker edge is slightly soft.
 - **Google profiles**: the showroom profile stays Furniture Concepts (an authorised
@@ -214,7 +222,7 @@ drifting.
   until the factory profile is Cohuman's. Showroom number is to be Tushar's; opening hours to add.
 - Still open: Stretch F top colours (Jigar), storage section (Jigar), height-adjustable table
   (not in the catalogue), founders' LinkedIn, colour naming (Devan), a fourth edge detail
-  (catalogue prints three), Square / Loop leg photographs.
+  (catalogue prints three).
 
 ## Stack
 

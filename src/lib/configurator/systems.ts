@@ -106,16 +106,20 @@ export const SYSTEMS: readonly SystemOption[] = [
   {
     slug: "square-legs",
     name: "Square legs",
-    note: "Leg details and photographs to come.",
+    note: "A straight leg of square steel tube at each corner, under a frame of rails.",
+    legImage: "/configurator/leg-square-legs.jpg",
     frameShades: [],
     tableSet: "all",
+    photo: { src: "/square-legs/meeting.jpg", alt: "A long meeting table on dark square legs, with three flip-up boxes in the top" },
   },
   {
     slug: "loop-legs",
     name: "Loop legs",
-    note: "Leg details and photographs to come.",
+    note: "A closed loop of square steel tube, floor to top, at each end of the table.",
+    legImage: "/configurator/leg-loop-legs.jpg",
     frameShades: [],
     tableSet: "all",
+    photo: { src: "/loop-legs/cluster.jpg", alt: "Four desks in a cross on white loop legs, with glass and fabric screens and pedestals" },
   },
 ];
 

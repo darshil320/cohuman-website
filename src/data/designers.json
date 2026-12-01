@@ -6,6 +6,10 @@
     "collection": {
       "group": "designer-collab",
       "label": "Collection 1"
+    },
+    "photo": {
+      "src": "/designers/parth-makwana.jpg",
+      "alt": "Parth Makwana"
     }
   }
 ]

@@ -34,6 +34,15 @@ describe("configurator systems (catalogue v31, reviews of Nov 2026)", () => {
     for (const system of SYSTEMS) if (system.legImage) expect(exists(system.legImage), system.legImage).toBe(true);
   });
 
+  it("shows square and loop legs with their own leg picture and a photograph", () => {
+    for (const slug of ["square-legs", "loop-legs"]) {
+      const system = SYSTEMS.find((s) => s.slug === slug)!;
+      expect(system.legImage && exists(system.legImage), slug).toBeTruthy();
+      expect(system.photo && exists(system.photo.src), slug).toBeTruthy();
+      expect(system.note).not.toMatch(/to come/i);
+    }
+  });
+
   it("keeps the frame finish within the new system's shades when the system changes", () => {
     const spec = withSystem(defaultSpecification("stretch-s"), "stretch-f");
     expect(resolveSpecification(spec).frameShade?.name).toBe("Orange");

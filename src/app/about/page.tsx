@@ -185,9 +185,9 @@ export default async function AboutPage() {
       </section>
 
       {/*
-        Factory. Machines on white with their names once their pictures are in
-        public/factory/machines/ (the factory is not ready for a photoshoot yet); until then
-        the catalogue's six floor photographs.
+        Factory. The machines on white with their names (pictures in public/factory/machines/,
+        the factory is not ready for a photoshoot yet); with none on disk, the catalogue's six
+        floor photographs. Six machines: three columns, two full rows.
       */}
       <section className="border-y border-co-ink bg-co-bg-alt">
         <div className="co-shell co-section">
@@ -214,6 +214,7 @@ export default async function AboutPage() {
                     </div>
                     <figcaption className="mt-3">
                       <span className="co-data block text-co-ink">{machine.name}</span>
+                      <span className="co-data mt-1 block text-co-muted">{machine.model}</span>
                       <span className="mt-1 block text-[15px] leading-[1.5] text-co-ink-soft">{machine.does}</span>
                     </figcaption>
                   </figure>

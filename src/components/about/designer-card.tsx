@@ -33,7 +33,9 @@ export function DesignerCard({
       id={designer.slug}
       className={cn("scroll-mt-[96px]", compact ? "grid grid-cols-[96px_1fr] items-start gap-5 sm:grid-cols-[140px_1fr] sm:gap-8" : "flex flex-col")}
     >
-      <figure>
+      {/* Full layout caps the photo at 360px: the supplied portrait is 422px wide, and wider
+          it softens. */}
+      <figure className={cn(!compact && "w-full max-w-[360px]")}>
         <div className="relative">
           {designer.photo ? (
             <ClipReveal className="aspect-[4/5] border border-co-border bg-co-bg-alt">
@@ -41,7 +43,7 @@ export function DesignerCard({
                 src={designer.photo.src}
                 alt={designer.photo.alt}
                 fill
-                sizes={compact ? "140px" : "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"}
+                sizes={compact ? "140px" : "(min-width: 400px) 360px, 100vw"}
                 className="object-cover object-top"
               />
             </ClipReveal>
