@@ -19,6 +19,8 @@ interface ProductSpecLayoutProps {
   subject: string;
   /** Extra content in the ink panel under the rows (a note, a parts table). */
   panelExtra?: ReactNode;
+  /** Show the "Spec sheet" button. Off where the printed sheet would be wrong (Designer collab). */
+  specSheet?: boolean;
   /** Secondary action beside "Get a quote", e.g. a link to the group. */
   secondary?: ReactNode;
 }
@@ -42,6 +44,7 @@ export function ProductSpecLayout({
   rows,
   subject,
   panelExtra,
+  specSheet = true,
   secondary,
 }: ProductSpecLayoutProps) {
   return (
@@ -71,7 +74,7 @@ export function ProductSpecLayout({
                 Get a quote
               </EnquireButton>
               {secondary}
-              <SpecSheetButton title={subject} variant="secondaryOnDark" />
+              {specSheet ? <SpecSheetButton title={subject} variant="secondaryOnDark" /> : null}
             </div>
             <p className="mt-5 max-w-[40ch] text-[13px] leading-relaxed text-co-panel-faint">
               Price on request. Quantity, finish and installation move the number, so we quote

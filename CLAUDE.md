@@ -184,12 +184,11 @@ drifting.
 - Photographed ranges (Stretch F, Apex, Element, E, R) fill Configurations / Width / Depth /
   Seats from `systemSummary` (`system-summary.ts`); Colours stays "Not available".
 - **Designers**: `src/data/designers.json` → `catalog.getDesigners()`; Parth Makwana is
-  **"Strategic design partner"** (ONEISTOONE design, from catalogue p. 5). A compact card sits
+  **"Strategic design partner"**. No studio name and no write-up (client, 1 Dec 2026: the drafted paragraph was wrong; add `bio` when the approved text arrives). Designer collab product pages have no Spec sheet button (`specSheet={false}`), the sheet was not correct. A compact card sits
   under the Designer collab heading on /collections; **`/designers`** is under **Team** in the
   main menu (Team → Founders, Designers; the phone menu lists them flat). Adding a designer =
   one JSON entry + their pieces' `designer` field. His photo is not on file: the card shows a
-  labelled empty frame until `public/designers/<slug>.jpg` and a `photo` entry are added. The
-  bio paragraph uses only catalogue facts and awaits his approval.
+  labelled empty frame until `public/designers/<slug>.jpg` and a `photo` entry are added.
 - **Seating**: Spectrum mbm is gone (it was never a single chair). Novo/Ovo, Vertic, Zeta and
   Alex are in `pieces.json` with `imagePending: true` — labelled empty frame, `noindex`, no
   sitemap/llms entry — until photographs and details arrive (CoHuman Drive folder, newest

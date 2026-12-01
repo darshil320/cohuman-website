@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * One designer, set like a founder: a 4:5 photograph (a labelled empty frame until the
- * photo is supplied — never a stock face), name, title, studio and a short paragraph, then
+ * photo is supplied — never a stock face), name, title, studio and a short paragraph where supplied, then
  * a link to the collection they designed. `compact` is the strip under a collection's
  * heading on /collections, `full` the card on /designers.
  */
@@ -67,7 +67,9 @@ export function DesignerCard({
         <h3 className={compact ? "co-h3" : "co-h2"}>{designer.name}</h3>
         <p className="co-data mt-3">{designer.title}</p>
         {designer.studio ? <p className="co-data mt-1 text-co-muted-2">{designer.studio}</p> : null}
-        <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.55] text-co-ink-soft">{designer.bio}</p>
+        {designer.bio ? (
+          <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.55] text-co-ink-soft">{designer.bio}</p>
+        ) : null}
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
           {compact ? (
             <Button asChild variant="link" arrow>

@@ -19,8 +19,8 @@ export const designerSchema = z.object({
   title: z.string().trim().min(1),
   /** The designer's studio, as the catalogue prints it. */
   studio: z.string().trim().min(1).optional(),
-  /** One short paragraph. */
-  bio: z.string().trim().min(1),
+  /** One short paragraph, as supplied by the client. Omitted until the approved text arrives. */
+  bio: z.string().trim().min(1).optional(),
   /** The collection they designed: the menu group it sits in and its label. */
   collection: z.object({
     group: z.enum(PIECE_GROUPS),

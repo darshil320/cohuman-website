@@ -3,8 +3,9 @@
     "slug": "parth-makwana",
     "name": "Parth Makwana",
     "title": "Strategic design partner",
-    "studio": "ONEISTOONE design",
-    "bio": "Parth Makwana of ONEISTOONE design is Cohuman's strategic design partner. He designed Collection 1, the designer collab: executive desks, lounge seating, a coffee table and a library, each made in Cohuman's own factory in Surat.",
-    "collection": { "group": "designer-collab", "label": "Collection 1" }
+    "collection": {
+      "group": "designer-collab",
+      "label": "Collection 1"
+    }
   }
 ]

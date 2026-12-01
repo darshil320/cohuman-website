@@ -51,9 +51,15 @@ describe("designers.json", () => {
     }
   });
 
+  it("names no studio and shows no write-up until the client supplies one (1 Dec 2026)", async () => {
+    const parth = (await repo.getDesigners()).find((d) => d.slug === "parth-makwana");
+    expect(parth?.studio).toBeUndefined();
+    expect(parth?.bio).toBeUndefined();
+  });
+
   it("makes no heritage or counted claim about the designer", async () => {
     for (const d of await repo.getDesigners()) {
-      expect(d.bio).not.toMatch(/furniture concepts|\b\d+\+?\s*(years|clients|projects|awards)\b/i);
+      expect(d.bio ?? "").not.toMatch(/furniture concepts|\b\d+\+?\s*(years|clients|projects|awards)\b/i);
     }
   });
 });

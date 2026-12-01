@@ -205,6 +205,8 @@ export default async function ProductPage({ params }: PageProps) {
         lead={piece.tagline}
         images={galleryImages(piece)}
         imagesPending={piece.imagePending}
+        // The spec sheet is not correct for the designer pieces (client, 1 Dec 2026).
+        specSheet={piece.group !== "designer-collab"}
         rows={specRows(piece, groupLabel, designer)}
         subject={`${piece.name} — ${piece.type}`}
         secondary={
