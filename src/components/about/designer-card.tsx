@@ -33,8 +33,7 @@ export function DesignerCard({
       id={designer.slug}
       className={cn("scroll-mt-[96px]", compact ? "grid grid-cols-[96px_1fr] items-start gap-5 sm:grid-cols-[140px_1fr] sm:gap-8" : "flex flex-col")}
     >
-      {/* Full layout caps the photo at 360px: the supplied portrait is 422px wide, and wider
-          it softens. */}
+      {/* Full layout caps the photo at 360px, a portrait's size beside the founders. */}
       <figure className={cn(!compact && "w-full max-w-[360px]")}>
         <div className="relative">
           {designer.photo ? (

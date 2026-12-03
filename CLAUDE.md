@@ -187,8 +187,8 @@ drifting.
   **"Strategic design partner"**. No studio name and no write-up (client, 1 Dec 2026: the drafted paragraph was wrong; add `bio` when the approved text arrives). Designer collab product pages have no Spec sheet button (`specSheet={false}`), the sheet was not correct. A compact card sits
   under the Designer collab heading on /collections; **`/designers`** is under **Team** in the
   main menu (Team → Founders, Designers; the phone menu lists them flat). Adding a designer =
-  one JSON entry + their pieces' `designer` field. His photo is in (`public/designers/parth-makwana.jpg`, 1 Dec 2026; the client's file is
-  small, 422px wide).
+  one JSON entry + their pieces' `designer` field. His photo is in (`public/designers/parth-makwana.jpg`, 3 Dec 2026: the client's
+  second, larger photo, cropped to 4:5 at 1026 × 1282; the card caps it at 360px wide).
 - **Seating**: Spectrum mbm is gone (it was never a single chair). **Zeta and Alex are live**
   (1 Dec 2026, from the client's Drive folder: the supplier's red corner logo inpainted out,
   cropped, 1400px; Zeta's features from the supplier's "Zita" brochure; Alex has no
