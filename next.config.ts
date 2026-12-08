@@ -39,6 +39,14 @@ const nextConfig: NextConfig = {
   },
   images: {
     /*
+      Custom loader (Dec 2026): Vercel's optimizer ran out of quota and answered 402 for
+      every size/format it had not cached. Images now come from WebP copies built by
+      scripts/build-images.mjs into public/_img/ — see src/lib/image-loader.ts. The
+      settings below still shape the srcset widths Next asks the loader for.
+    */
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    /*
       Next only encodes at qualities listed here — a `quality=` a component asks for that
       is absent from this list is refused, so this array and the components must agree.
 

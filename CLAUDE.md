@@ -544,13 +544,17 @@ email sends — set it before launch. Setting `RESEND_API_KEY` **without**
 an unverified from-address makes Resend reject the send, which would drop the lead
 silently. Use a verified sender on the real domain (e.g. `leads@cohuman.in`).
 
-## Image optimizer quota (Dec 2026)
+## Images — no Vercel optimizer (Dec 2026)
 
-Vercel's image optimizer is **over its quota**: `/_next/image` answers **402
-OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED** for any source/width it has not cached already.
-Images cached before that still load; anything new breaks. Until the plan or the setting
-changes, give new images `unoptimized` and ship them pre-sized (the catalogue images, Parth's
-photo). Check a new image live with `curl -sI "https://www.cohuman.in/_next/image?url=…&w=…&q=75"`.
+Vercel's image optimizer ran out of quota: `/_next/image` answered **402** for every
+size/format it had not cached, browsers kept that error for a day, and photos went blank
+(projects, spaces, …). The site no longer uses it. `next/image` runs through a custom
+loader (`src/lib/image-loader.ts`) that points at WebP copies built by
+`scripts/build-images.mjs` into `public/_img/<width>/<path>.webp` — widths in
+`src/lib/image-widths.json` (384, 640, 1080, 1920), quality 82, never enlarged. The script
+runs before `next dev` and `next build` (`predev` / `prebuild`), skips up-to-date files, and
+its output is gitignored. A new image under `public/` needs nothing extra; SVGs and
+`unoptimized` images are served as they are.
 
 ## Environment variables
 

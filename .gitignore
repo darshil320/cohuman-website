@@ -57,3 +57,4 @@ bun.lock
 
 # moodboard renders — regenerated from the HTML boards, too large for the repo
 moodboards/export/
+/public/_img/

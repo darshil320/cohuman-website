@@ -4,12 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run check:links",
+    "prebuild": "npm run check:links && npm run images",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "check:links": "node scripts/check-links.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "images": "node scripts/build-images.mjs",
+    "predev": "npm run images"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.23",
@@ -38,6 +40,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^3.2.7"
