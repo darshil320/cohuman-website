@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CatalogueBanner } from "@/components/common/catalogue-banner";
 import { CtaBand } from "@/components/common/cta-band";
 import Link from "next/link";
 import { ProductSpecLayout } from "@/components/product/product-spec-layout";
@@ -107,6 +108,8 @@ export function CollectionGallery({ collection }: { collection: PhotographedColl
           </div>
         </section>
       ) : null}
+
+      <CatalogueBanner context={`collection:${collection.slug}`} />
 
       <CtaBand
         // A no-break space keeps "STRETCH F" on one line.

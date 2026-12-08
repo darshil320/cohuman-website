@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CatalogueBanner } from "@/components/common/catalogue-banner";
 import { CtaBand } from "@/components/common/cta-band";
 import { PageHero } from "@/components/common/page-hero";
 import { SectionHeading } from "@/components/common/section-heading";
@@ -151,6 +152,8 @@ export default function FinishesPage() {
         />
         <SpecRows rows={TECHNICAL_SPEC} />
       </section>
+
+      <CatalogueBanner context="finishes" heading="Every shade and spec, in one file." />
 
       <CtaBand
         heading="See the shades in person."

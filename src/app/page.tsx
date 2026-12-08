@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CatalogueBanner } from "@/components/common/catalogue-banner";
 import { SectionHeading } from "@/components/common/section-heading";
 import { BuildWorkstation } from "@/components/home/build-workstation";
 import { FilmIntro } from "@/components/home/film-intro";
@@ -146,6 +147,8 @@ export default async function HomePage() {
         />
         <PictureGrid items={systems} />
       </section>
+
+      <CatalogueBanner context="home" eyebrow="Master Catalogue 2026" />
 
       <SpaceTiles spaces={spaces} eyebrow="03 / Spaces" firstFigure={2} />
 

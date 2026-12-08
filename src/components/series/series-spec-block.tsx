@@ -21,7 +21,9 @@ import { useSeriesConfigurator } from "./series-context";
 import { SeriesNameHeading } from "./series-name-hero";
 import { SeriesConfigPicker } from "./series-config-picker";
 import { SeriesStage } from "./series-stage";
+import { CatalogueLink } from "@/components/common/catalogue-link";
 import { SpecSheetButton } from "@/components/common/spec-sheet-button";
+import { CATALOGUE_META } from "@/lib/catalogue-download";
 
 /** The first thing a keyboard user can act on inside a section. */
 const FOCUSABLE =
@@ -191,6 +193,16 @@ export function SeriesSpecBlock() {
             Price on request. Quantity, finish and installation move the number, so we quote
             rather than list.
           </p>
+          <CatalogueLink
+            context={`product-panel:${series.wordmark}`}
+            data-print="hide"
+            className="mt-6 grid min-h-11 content-center gap-1 border-t border-co-panel-border pt-4 text-co-panel-fg"
+          >
+            <span className="co-data underline-offset-4 hover:underline">
+              Download the full catalogue <span aria-hidden>↓</span>
+            </span>
+            <span className="co-data text-co-panel-faint">{CATALOGUE_META}</span>
+          </CatalogueLink>
         </div>
 
       </div>

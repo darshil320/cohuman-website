@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { EnquireButton } from "@/components/common/enquire-button";
+import { CatalogueLink } from "@/components/common/catalogue-link";
 import { SpecSheetButton } from "@/components/common/spec-sheet-button";
+import { CATALOGUE_META } from "@/lib/catalogue-download";
 import { SpecRows, type SpecRow } from "@/components/ui/spec-rows";
 import { ProductViewer, type ProductImage } from "./product-viewer";
 
@@ -80,6 +82,16 @@ export function ProductSpecLayout({
               Price on request. Quantity, finish and installation move the number, so we quote
               rather than list.
             </p>
+            <CatalogueLink
+              context={`product-panel:${subject}`}
+              data-print="hide"
+              className="mt-6 grid min-h-11 content-center gap-1 border-t border-co-panel-border pt-4 text-co-panel-fg"
+            >
+              <span className="co-data underline-offset-4 hover:underline">
+                Download the full catalogue <span aria-hidden>↓</span>
+              </span>
+              <span className="co-data text-co-panel-faint">{CATALOGUE_META}</span>
+            </CatalogueLink>
           </div>
         </div>
       </section>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DesignerCard } from "@/components/about/designer-card";
 import { CollectionCard } from "@/components/collections/collection-card";
+import { CatalogueBanner } from "@/components/common/catalogue-banner";
 import { CtaBand } from "@/components/common/cta-band";
 import { PageHero } from "@/components/common/page-hero";
 import { StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
@@ -96,6 +97,8 @@ export default async function CollectionsPage() {
           </StaggerContainer>
         </section>
       ))}
+
+      <CatalogueBanner context="collections" />
 
       <CtaBand
         heading="Not sure where to start?"

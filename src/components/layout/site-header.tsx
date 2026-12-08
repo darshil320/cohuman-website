@@ -11,6 +11,7 @@ import { useOverlayFocus } from "@/lib/use-overlay-focus";
 import { cn } from "@/lib/utils";
 import { HEADER_HEIGHT } from "@/lib/layout";
 import { fullNav, primaryNav } from "@/lib/nav";
+import { CatalogueLink } from "@/components/common/catalogue-link";
 import { TeamMenu } from "@/components/layout/team-menu";
 import {
   COLLECTIONS_PANEL_ID,
@@ -321,6 +322,11 @@ export function SiteHeader({ groups }: { groups: CollectionGroup[] }) {
               className="w-full"
             >
               Get a quote
+            </Button>
+            <Button asChild variant="secondary" still className="w-full">
+              <CatalogueLink context="phone-menu" onClick={() => setMobileOpen(false)}>
+                Download catalogue <span aria-hidden>↓</span>
+              </CatalogueLink>
             </Button>
             <Button asChild variant="link" arrow className="self-start justify-self-start">
               <Link href="/contact" onClick={() => setMobileOpen(false)}>

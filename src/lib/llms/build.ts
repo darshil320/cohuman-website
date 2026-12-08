@@ -1,5 +1,6 @@
 import { catalog, pieceSizeLabel } from "@/lib/catalog";
 import type { Collection } from "@/lib/catalog/types";
+import { CATALOGUE, CATALOGUE_META } from "@/lib/catalogue-download";
 import { ALL_SERIES } from "@/lib/series";
 import { chartDepths, chartLengths } from "@/lib/series/derive";
 import { siteConfig } from "@/lib/site-config";
@@ -68,6 +69,7 @@ function footerLines(generatedAt: string): string[] {
     `- Index for models: ${url("/llms.txt")}`,
     `- Full text for models: ${url("/llms-full.txt")}`,
     `- Crawler policy: ${url("/robots.txt")}`,
+    `- ${CATALOGUE.title} (${CATALOGUE_META}): ${url(CATALOGUE.href)}`,
     "- Schema.org JSON-LD is embedded on every page: Organization, WebSite and FurnitureStore site-wide, Product on product pages, ProductGroup on collection pages, FAQPage on the contact page.",
     "",
     `Generated ${generatedAt} from the site's own catalog data.`,

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CollectionCard } from "@/components/collections/collection-card";
+import { CatalogueBanner } from "@/components/common/catalogue-banner";
 import { CtaBand } from "@/components/common/cta-band";
 import { ProductSpecLayout } from "@/components/product/product-spec-layout";
 import type { ProductImage } from "@/components/product/product-viewer";
@@ -228,6 +229,8 @@ export default async function ProductPage({ params }: PageProps) {
       </section>
 
       {group ? <RelatedRail group={group} current={piece.slug} /> : null}
+
+      <CatalogueBanner context={`product:${piece.slug}`} heading={`${piece.name} and the rest of the range, in one file.`} />
 
       <CtaBand
         tone="light"

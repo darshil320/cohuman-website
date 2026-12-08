@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { LocalTime } from "@/components/common/local-time";
+import { CatalogueLink } from "@/components/common/catalogue-link";
 import { Logo } from "@/components/common/logo";
 import { Button } from "@/components/ui/button";
 import { useQuoteDialog } from "@/components/providers/quote-dialog-provider";
+import { CATALOGUE_META } from "@/lib/catalogue-download";
 import { footerColumns } from "@/lib/nav";
 import { siteConfig } from "@/lib/site-config";
 
@@ -29,9 +31,17 @@ export function SiteFooter() {
             <p className="co-h3 mb-9 max-w-[18ch] text-co-panel-fg">
               Precision-made modular office furniture, built in Surat.
             </p>
-            <Button type="button" variant="secondaryOnDark" onClick={() => openQuote()}>
-              Get a quote
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              <Button type="button" variant="secondaryOnDark" onClick={() => openQuote()}>
+                Get a quote
+              </Button>
+              <Button asChild variant="onDark">
+                <CatalogueLink context="footer">
+                  Catalogue <span aria-hidden>↓</span>
+                </CatalogueLink>
+              </Button>
+            </div>
+            <p className="co-data mt-3 text-co-panel-faint">Master Catalogue 2026 · {CATALOGUE_META}</p>
           </div>
 
           {footerColumns.map((col) => (

@@ -3,6 +3,7 @@
 import { MotionConfig } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import type { SeriesDefinition } from "@/lib/series";
+import { CatalogueBanner } from "@/components/common/catalogue-banner";
 import { SeriesAnatomy } from "./series-anatomy";
 // Assembly section hidden on client request — uncomment this import, the <SeriesAssembly />
 // line below and "assembly" in SECTION_ORDER (src/lib/series/sections.ts) to bring it back.
@@ -34,7 +35,7 @@ import { SeriesStickyBar } from "./series-sticky-bar";
  *      enquiry            SeriesEnquire
  *      sticky quote bar   SeriesStickyBar
  */
-function SeriesPdpBody() {
+function SeriesPdpBody({ slug }: { slug: string }) {
   const enquireRef = useRef<HTMLDivElement>(null);
   const [barVisible, setBarVisible] = useState(false);
 
@@ -70,6 +71,8 @@ function SeriesPdpBody() {
       <SeriesAnatomy />
       <SeriesGalleryStrip />
 
+      <CatalogueBanner context={`series:${slug}`} />
+
       <SeriesPager />
 
       <div ref={enquireRef}>
@@ -96,7 +99,7 @@ export function SeriesPdp({ series }: { series: SeriesDefinition }) {
     // mismatch. The WebGL tilt reads the preference directly — see series-stage.tsx.
     <MotionConfig reducedMotion="user">
       <SeriesProvider series={series}>
-        <SeriesPdpBody />
+        <SeriesPdpBody slug={series.slug} />
       </SeriesProvider>
     </MotionConfig>
   );

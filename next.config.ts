@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:path*.:ext(jpg|jpeg|png|webp|avif|svg|mp4|webm)",
+        source: "/:path*.:ext(jpg|jpeg|png|webp|avif|svg|mp4|webm|pdf)",
         headers: [
           {
             key: "Cache-Control",

@@ -220,6 +220,18 @@ drifting.
   selling through authorised dealers (Furniture Concepts, Office Ideas). The site does not name
   them (no-heritage / no-brand-claims rules) until the client says so; `mapEmbedUrl` stays empty
   until the factory profile is Cohuman's. Showroom number is to be Tushar's; opening hours to add.
+- **Catalogue download** (8 Dec 2026, client's `Cohuman_Catalogue_2026_v46_Low.pdf`, 48 pages): served as
+  `public/catalogue/cohuman-master-catalogue-2026.pdf`, no sign-up in front of it. One record,
+  `CATALOGUE` in `src/lib/catalogue-download.ts` (file, size, pages, cover and three spread
+  previews rendered from the PDF); every link is `CatalogueLink` (`<a download>`, tracked as the
+  `catalogue_download` analytics event with a `context`). It sits in the Collections panel (cover
+  card under the page links), the phone menu (under Get a quote, and in the Collections expander),
+  both ink spec panels (under the price note), the footer, llms.txt, and as `CatalogueBanner` (fog band
+  before the closing CtaBand) on home (after 02 Systems), /collections, every /products page,
+  every collection page (gallery and series) and /finishes. To replace the PDF: overwrite the
+  file, re-render the cover/previews, update `pages`/`sizeLabel` (`catalogue-download.test.ts`
+  checks the size). The v46 catalogue lists chairs not yet on the site (Echo, Zinc, Avis Max,
+  Tom) and a height-adjustable table.
 - Still open: Stretch F top colours (Jigar), storage section (Jigar), height-adjustable table
   (not in the catalogue), founders' LinkedIn, colour naming (Devan), a fourth edge detail
   (catalogue prints three).

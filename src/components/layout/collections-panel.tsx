@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, type RefObject } from "react";
+import { CatalogueLink } from "@/components/common/catalogue-link";
 import { CollectionCard } from "@/components/collections/collection-card";
+import { CATALOGUE, CATALOGUE_META } from "@/lib/catalogue-download";
 import type { CollectionGroup } from "@/lib/catalog/collection-menu";
 import { HEADER_HEIGHT } from "@/lib/layout";
 import { cn } from "@/lib/utils";
@@ -97,6 +100,8 @@ export function CollectionsPanel({
                   </li>
                 ))}
               </ul>
+
+              <CatalogueCard onNavigate={onClose} context="collections-panel" className="mt-8" />
             </nav>
 
             <div>
@@ -214,6 +219,7 @@ export function MobileCollections({
                 </ul>
               </section>
             ))}
+            <CatalogueCard onNavigate={onNavigate} context="mobile-menu" className="mb-3" />
             <div className="flex flex-wrap gap-x-5 border-t border-co-border pt-2">
               {PANEL_LINKS.map((link) => (
                 <Link
@@ -230,5 +236,45 @@ export function MobileCollections({
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * The catalogue in the Collections menu: its cover beside the title and the file's size,
+ * the whole row one download link. Where a visitor browsing collections looks next.
+ */
+function CatalogueCard({
+  context,
+  onNavigate,
+  className,
+}: {
+  context: string;
+  onNavigate: () => void;
+  className?: string;
+}) {
+  return (
+    <CatalogueLink
+      context={context}
+      onClick={onNavigate}
+      className={cn(
+        "group grid grid-cols-[56px_1fr] items-center gap-4 border border-co-ink bg-co-bg p-3 transition-colors hover:bg-co-ink hover:text-co-bg",
+        className,
+      )}
+    >
+      <Image
+        src={CATALOGUE.cover.src}
+        alt=""
+        width={CATALOGUE.cover.width}
+        height={CATALOGUE.cover.height}
+        sizes="56px"
+        className="block h-auto w-full border border-co-border"
+      />
+      <span className="grid gap-1">
+        <span className="font-heading text-[17px] font-semibold leading-tight">
+          Download the {CATALOGUE.title} <span aria-hidden>↓</span>
+        </span>
+        <span className="co-data text-co-muted group-hover:text-co-bg/70">{CATALOGUE_META}</span>
+      </span>
+    </CatalogueLink>
   );
 }
