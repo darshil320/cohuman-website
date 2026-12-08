@@ -43,6 +43,9 @@ export function DesignerCard({
                 alt={designer.photo.alt}
                 fill
                 sizes={compact ? "140px" : "(min-width: 400px) 360px, 100vw"}
+                // Served as is: Vercel's image optimizer is over its quota (402 on new images,
+                // Dec 2026). The file is already 720 × 900, twice the card's width.
+                unoptimized
                 className="object-cover object-top"
               />
             </ClipReveal>

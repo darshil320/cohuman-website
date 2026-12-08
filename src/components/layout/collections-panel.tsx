@@ -267,7 +267,8 @@ function CatalogueCard({
         width={CATALOGUE.cover.width}
         height={CATALOGUE.cover.height}
         sizes="56px"
-        className="block h-auto w-full border border-co-border"
+        unoptimized
+              className="block h-auto w-full border border-co-border"
       />
       <span className="grid gap-1">
         <span className="font-heading text-[17px] font-semibold leading-tight">

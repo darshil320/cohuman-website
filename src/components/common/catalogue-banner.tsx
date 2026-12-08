@@ -11,7 +11,9 @@ import { cn } from "@/lib/utils";
  * — the page they can take to a meeting. The cover is itself a link to the file.
  *
  * Fog ground between the page and the ink CtaBand, so the two closing bands don't merge.
- * No shadow or tilt on the pages (Signal): square frames, 1px hair borders.
+ * No shadow or tilt on the pages (Signal): square frames, 1px hair borders. Images are
+ * `unoptimized` — small JPEGs served as is, because Vercel's image optimizer is over its
+ * quota (it answers 402 for any image it has not cached, Dec 2026).
  */
 export function CatalogueBanner({
   context,
@@ -68,6 +70,7 @@ export function CatalogueBanner({
               width={CATALOGUE.cover.width}
               height={CATALOGUE.cover.height}
               sizes="(min-width: 1024px) 300px, 52vw"
+              unoptimized
               className="block h-auto w-full"
             />
           </CatalogueLink>
@@ -80,7 +83,8 @@ export function CatalogueBanner({
                   width={600}
                   height={424}
                   sizes="(min-width: 1024px) 250px, 44vw"
-                  className="block h-auto w-full"
+                  unoptimized
+              className="block h-auto w-full"
                 />
               </div>
             ))}

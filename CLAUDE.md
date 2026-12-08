@@ -188,7 +188,7 @@ drifting.
   under the Designer collab heading on /collections; **`/designers`** is under **Team** in the
   main menu (Team → Founders, Designers; the phone menu lists them flat). Adding a designer =
   one JSON entry + their pieces' `designer` field. His photo is in (`public/designers/parth-makwana.jpg`, 3 Dec 2026: the client's
-  second, larger photo, cropped to 4:5 at 1026 × 1282; the card caps it at 360px wide).
+  second, larger photo, cropped to 4:5, now 720 × 900 and `unoptimized`; the card caps it at 360px wide).
 - **Seating**: Spectrum mbm is gone (it was never a single chair). **Zeta and Alex are live**
   (1 Dec 2026, from the client's Drive folder: the supplier's red corner logo inpainted out,
   cropped, 1400px; Zeta's features from the supplier's "Zita" brochure; Alex has no
@@ -543,6 +543,14 @@ email sends — set it before launch. Setting `RESEND_API_KEY` **without**
 `RESEND_FROM_EMAIL` now throws rather than falling back to a placeholder sender:
 an unverified from-address makes Resend reject the send, which would drop the lead
 silently. Use a verified sender on the real domain (e.g. `leads@cohuman.in`).
+
+## Image optimizer quota (Dec 2026)
+
+Vercel's image optimizer is **over its quota**: `/_next/image` answers **402
+OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED** for any source/width it has not cached already.
+Images cached before that still load; anything new breaks. Until the plan or the setting
+changes, give new images `unoptimized` and ship them pre-sized (the catalogue images, Parth's
+photo). Check a new image live with `curl -sI "https://www.cohuman.in/_next/image?url=…&w=…&q=75"`.
 
 ## Environment variables
 
