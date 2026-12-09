@@ -351,7 +351,7 @@ export default async function AboutPage() {
                     {office.contacts.map((person) => (
                       <li key={person.name} className="border-t border-co-border py-3.5 last:border-b">
                         <p className="text-[15px] font-medium text-co-ink">{person.name}</p>
-                        <p className="co-data mt-1 text-co-muted">{person.title}</p>
+                        {person.title ? <p className="co-data mt-1 text-co-muted">{person.title}</p> : null}
                         {/* Rendered only where a number exists — see `offices` in site-config. */}
                         {person.phone ? (
                           <a

@@ -112,14 +112,14 @@ export const siteConfig = {
   /**
    * Offices, each with the people who actually answer for it. A contact's `phone` is null
    * where the number has not been supplied yet — the UI drops the call link rather than
-   * showing a number nobody answers. Layout from the client, 9 Dec 2026: Surat Experience Centre (Tushar),
+   * showing a number nobody answers. Layout from the client, 9 Dec 2026: Surat Experience Center (Tushar),
    * Surat factory (Jigar), Mumbai office (Devan, Kirti).
    */
   offices: [
     {
       city: "Surat",
       state: "Gujarat",
-      role: "Experience Centre",
+      role: "Experience Center",
       contacts: [
         { name: "Tushar Shah", title: "Co-founder & CEO", phone: { display: "+91 98251 43360", e164: "919825143360" } },
       ],
@@ -144,7 +144,7 @@ export const siteConfig = {
       state: "Maharashtra",
       role: "Office",
       contacts: [
-        { name: "Devan Shah", title: "Projects & specification", phone: { display: "+91 96197 77680", e164: "919619777680" } },
+        { name: "Devan Shah", title: null, phone: { display: "+91 96197 77680", e164: "919619777680" } },
         { name: "Kirti Desai", title: "Mumbai lead", phone: { display: "+91 73040 10989", e164: "917304010989" } },
       ],
       address: [],
@@ -181,7 +181,8 @@ export function whatsappHref(prefilledMessage?: string) {
 
 export interface OfficeContact {
   name: string;
-  title: string;
+  /** Null where the client gave none — the UI then shows the name and number only. */
+  title: string | null;
   phone: { display: string; e164: string } | null;
 }
 

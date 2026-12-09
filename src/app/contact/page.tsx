@@ -166,7 +166,7 @@ export default async function ContactPage({ searchParams }: Props) {
                       {office.city} · {office.role}
                     </p>
                     <p className="mt-3 text-[15px] font-medium text-co-ink">{person.name}</p>
-                    <p className="mt-1 text-[13px] leading-[1.5] text-co-muted">{person.title}</p>
+                    {person.title ? <p className="mt-1 text-[13px] leading-[1.5] text-co-muted">{person.title}</p> : null}
                     {person.phone ? (
                       <a href={telHref(person.phone.e164)} className={`${MONO_LINK} mt-1.5 inline-block`}>
                         {person.phone.display}
