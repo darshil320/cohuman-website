@@ -11,7 +11,6 @@ import { HairlineGrid } from "@/components/ui/hairline-grid";
 import { KineticHeading } from "@/components/ui/kinetic-heading";
 import { RegistrationCross } from "@/components/ui/registration-cross";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
-import { SpecRows } from "@/components/ui/spec-rows";
 import { catalog } from "@/lib/catalog";
 import { FACTORY_MACHINES } from "@/lib/factory-machines";
 import { sitePhotos } from "@/lib/photos";
@@ -347,27 +346,24 @@ export default async function AboutPage() {
                 <p className="co-eyebrow">{office.state}</p>
                 <h3 className="co-h3 mt-3">{office.city}</h3>
                 <p className="mt-2 text-[15px] leading-[1.55] text-co-ink-soft">{office.role}</p>
-                {office.contact ? (
-                  <SpecRows
-                    className="mt-auto pt-6"
-                    rows={[
-                      { k: "Contact", v: office.contact.name },
-                      { k: "Role", v: office.contact.title },
-                      // Rendered only where a number exists — see `offices` in site-config.
-                      ...(office.phoneDisplay && office.phoneE164
-                        ? [
-                            {
-                              k: "Phone",
-                              v: (
-                                <a href={telHref(office.phoneE164)} className="underline-offset-4 hover:underline">
-                                  {office.phoneDisplay}
-                                </a>
-                              ),
-                            },
-                          ]
-                        : []),
-                    ]}
-                  />
+                {office.contacts.length ? (
+                  <ul className="mt-auto grid list-none gap-0 p-0 pt-6">
+                    {office.contacts.map((person) => (
+                      <li key={person.name} className="border-t border-co-border py-3.5 last:border-b">
+                        <p className="text-[15px] font-medium text-co-ink">{person.name}</p>
+                        <p className="co-data mt-1 text-co-muted">{person.title}</p>
+                        {/* Rendered only where a number exists — see `offices` in site-config. */}
+                        {person.phone ? (
+                          <a
+                            href={telHref(person.phone.e164)}
+                            className="co-data mt-1.5 inline-flex min-h-8 items-center text-co-ink underline-offset-4 hover:underline"
+                          >
+                            {person.phone.display}
+                          </a>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
                 ) : null}
               </StaggerItem>
             ))}

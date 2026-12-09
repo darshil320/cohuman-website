@@ -110,18 +110,20 @@ export const siteConfig = {
   mapEmbedUrl: "",
   enquiryTurnaround: "two working days",
   /**
-   * Offices, each with the person who actually answers for it. `phoneDisplay`/`phoneE164`
-   * are omitted where the number has not been supplied yet — the UI drops the call link
-   * rather than showing a number nobody answers.
+   * Offices, each with the people who actually answer for it. A contact's `phone` is null
+   * where the number has not been supplied yet — the UI drops the call link rather than
+   * showing a number nobody answers. Surat's three numbers from the client, 9 Dec 2026.
    */
   offices: [
     {
       city: "Surat",
       state: "Gujarat",
       role: "Showroom & factory",
-      contact: { name: "Tushar Shah", title: "Co-founder & CEO" },
-      phoneDisplay: "+91 90811 29000",
-      phoneE164: "919081129000",
+      contacts: [
+        { name: "Tushar Shah", title: "Co-founder & CEO", phone: { display: "+91 98251 43360", e164: "919825143360" } },
+        { name: "Jigar Rathod", title: "Co-founder & COO", phone: { display: "+91 90999 97987", e164: "919099997987" } },
+        { name: "Devan Shah", title: "Projects & specification", phone: { display: "+91 96197 77680", e164: "919619777680" } },
+      ],
       address: [
         "G, Shree Arc 2, Udhana–Magdalla Road",
         "Opp. Shanidev Temple, near Sosyo Circle, Udhana, Surat, Gujarat 395002",
@@ -132,9 +134,8 @@ export const siteConfig = {
       city: "Mumbai",
       state: "Maharashtra",
       role: "Showroom & project office",
-      contact: { name: "Kirti Desai", title: "Mumbai lead" },
-      phoneDisplay: null, // TODO: Kirti Desai's number — not supplied yet
-      phoneE164: null,
+      // TODO: Kirti Desai's number — not supplied yet
+      contacts: [{ name: "Kirti Desai", title: "Mumbai lead", phone: null }],
       address: [],
       hours: null,
     },
@@ -142,9 +143,7 @@ export const siteConfig = {
       city: "Ahmedabad",
       state: "Gujarat",
       role: "Representative engineer",
-      contact: null,
-      phoneDisplay: null,
-      phoneE164: null,
+      contacts: [],
       address: [],
       hours: null,
     },
@@ -167,6 +166,21 @@ export function whatsappHref(prefilledMessage?: string) {
   const base = `https://wa.me/${siteConfig.whatsappE164}`;
   if (!prefilledMessage) return base;
   return `${base}?text=${encodeURIComponent(prefilledMessage)}`;
+}
+
+export interface OfficeContact {
+  name: string;
+  title: string;
+  phone: { display: string; e164: string } | null;
+}
+
+export interface Office {
+  city: string;
+  state: string;
+  role: string;
+  contacts: OfficeContact[];
+  address: string[];
+  hours: string | null;
 }
 
 export function telHref(e164: string = siteConfig.phoneE164) {

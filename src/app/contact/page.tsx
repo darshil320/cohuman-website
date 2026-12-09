@@ -159,21 +159,22 @@ export default async function ContactPage({ searchParams }: Props) {
           <Reveal className="mt-10">
             <p className="co-eyebrow mb-3">Offices</p>
             <div className="grid gap-px border border-co-border bg-co-border sm:grid-cols-2">
-              {siteConfig.offices
-                .filter((office) => office.contact)
-                .map((office) => (
-                  <div key={office.city} className="bg-co-bg p-5">
+              {siteConfig.offices.flatMap((office) =>
+                office.contacts.map((person) => (
+                  <div key={`${office.city}-${person.name}`} className="bg-co-bg p-5">
                     <p className="co-eyebrow">
                       {office.city} · {office.role}
                     </p>
-                    <p className="mt-3 text-[15px] font-medium text-co-ink">{office.contact?.name}</p>
-                    {office.phoneDisplay && office.phoneE164 ? (
-                      <a href={telHref(office.phoneE164)} className={`${MONO_LINK} mt-1.5 inline-block`}>
-                        {office.phoneDisplay}
+                    <p className="mt-3 text-[15px] font-medium text-co-ink">{person.name}</p>
+                    <p className="mt-1 text-[13px] leading-[1.5] text-co-muted">{person.title}</p>
+                    {person.phone ? (
+                      <a href={telHref(person.phone.e164)} className={`${MONO_LINK} mt-1.5 inline-block`}>
+                        {person.phone.display}
                       </a>
                     ) : null}
                   </div>
-                ))}
+                )),
+              )}
             </div>
 
           </Reveal>
