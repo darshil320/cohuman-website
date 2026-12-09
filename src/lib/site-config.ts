@@ -112,17 +112,16 @@ export const siteConfig = {
   /**
    * Offices, each with the people who actually answer for it. A contact's `phone` is null
    * where the number has not been supplied yet — the UI drops the call link rather than
-   * showing a number nobody answers. Surat's three numbers from the client, 9 Dec 2026.
+   * showing a number nobody answers. Layout from the client, 9 Dec 2026: Surat Experience Centre (Tushar),
+   * Surat factory (Jigar), Mumbai office (Devan, Kirti).
    */
   offices: [
     {
       city: "Surat",
       state: "Gujarat",
-      role: "Showroom & factory",
+      role: "Experience Centre",
       contacts: [
         { name: "Tushar Shah", title: "Co-founder & CEO", phone: { display: "+91 98251 43360", e164: "919825143360" } },
-        { name: "Jigar Rathod", title: "Co-founder & COO", phone: { display: "+91 90999 97987", e164: "919099997987" } },
-        { name: "Devan Shah", title: "Projects & specification", phone: { display: "+91 96197 77680", e164: "919619777680" } },
       ],
       address: [
         "G, Shree Arc 2, Udhana–Magdalla Road",
@@ -131,11 +130,24 @@ export const siteConfig = {
       hours: "Open · Closes 8 pm",
     },
     {
+      city: "Surat",
+      state: "Gujarat",
+      role: "Factory",
+      contacts: [
+        { name: "Jigar Rathod", title: "Co-founder & COO", phone: { display: "+91 90999 97987", e164: "919099997987" } },
+      ],
+      address: [], // TODO: the factory's address — not supplied yet
+      hours: null,
+    },
+    {
       city: "Mumbai",
       state: "Maharashtra",
-      role: "Showroom & project office",
-      // TODO: Kirti Desai's number — not supplied yet
-      contacts: [{ name: "Kirti Desai", title: "Mumbai lead", phone: null }],
+      role: "Office",
+      contacts: [
+        { name: "Devan Shah", title: "Projects & specification", phone: { display: "+91 96197 77680", e164: "919619777680" } },
+        // TODO: Kirti Desai's number — not supplied yet
+        { name: "Kirti Desai", title: "Mumbai lead", phone: null },
+      ],
       address: [],
       hours: null,
     },

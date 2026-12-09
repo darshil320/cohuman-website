@@ -340,9 +340,9 @@ export default async function AboutPage() {
             blurb="Each office has a person, not a queue. Ask for them by name."
           />
 
-          <StaggerContainer className="grid grid-cols-1 border-l border-t border-co-ink sm:grid-cols-3">
+          <StaggerContainer className="grid grid-cols-1 border-l border-t border-co-ink sm:grid-cols-2 lg:grid-cols-4">
             {siteConfig.offices.map((office) => (
-              <StaggerItem key={office.city} className="flex h-full flex-col border-b border-r border-co-ink bg-co-bg p-[clamp(20px,2.4vw,32px)]">
+              <StaggerItem key={`${office.city}-${office.role}`} className="flex h-full flex-col border-b border-r border-co-ink bg-co-bg p-[clamp(20px,2.4vw,32px)]">
                 <p className="co-eyebrow">{office.state}</p>
                 <h3 className="co-h3 mt-3">{office.city}</h3>
                 <p className="mt-2 text-[15px] leading-[1.55] text-co-ink-soft">{office.role}</p>
