@@ -145,8 +145,7 @@ export const siteConfig = {
       role: "Office",
       contacts: [
         { name: "Devan Shah", title: "Projects & specification", phone: { display: "+91 96197 77680", e164: "919619777680" } },
-        // TODO: Kirti Desai's number — not supplied yet
-        { name: "Kirti Desai", title: "Mumbai lead", phone: null },
+        { name: "Kirti Desai", title: "Mumbai lead", phone: { display: "+91 73040 10989", e164: "917304010989" } },
       ],
       address: [],
       hours: null,

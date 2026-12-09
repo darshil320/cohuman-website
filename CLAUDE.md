@@ -219,7 +219,7 @@ drifting.
   representative); Cohuman takes over the **factory's** profile. Cohuman is a factory-only brand
   selling through authorised dealers (Furniture Concepts, Office Ideas). The site does not name
   them (no-heritage / no-brand-claims rules) until the client says so; `mapEmbedUrl` stays empty
-  until the factory profile is Cohuman's. Offices on /about and /contact (client, 9 Dec 2026): Surat Experience Centre — Tushar +91 98251 43360; Surat factory — Jigar +91 90999 97987; Mumbai office — Devan +91 96197 77680 and Kirti Desai (number to come); Ahmedabad unchanged (`offices[].contacts` in site-config); the general line stays the catalogue number. Opening hours to add.
+  until the factory profile is Cohuman's. Offices on /about and /contact (client, 9 Dec 2026): Surat Experience Centre — Tushar +91 98251 43360; Surat factory — Jigar +91 90999 97987; Mumbai office — Devan +91 96197 77680 and Kirti Desai +91 73040 10989; Ahmedabad unchanged (`offices[].contacts` in site-config); the general line stays the catalogue number. Opening hours to add.
 - **Catalogue download** (8 Dec 2026, client's `Cohuman_Catalogue_2026_v46_Low.pdf`, 48 pages): served as
   `public/catalogue/cohuman-master-catalogue-2026.pdf`, no sign-up in front of it. One record,
   `CATALOGUE` in `src/lib/catalogue-download.ts` (file, size, pages, cover and three spread
